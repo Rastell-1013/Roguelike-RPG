@@ -58,8 +58,10 @@ label.chk{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:1
 .chip.blk{border-color:#3e5578;color:var(--shield)}
 .chip.ovl{border-color:var(--lamp);color:var(--lamp)}
 .intent{display:flex;gap:8px;align-items:center;background:var(--stone);border-radius:7px;padding:6px 8px}
-.intent .ic{font-size:18px;width:24px;text-align:center}
-.intent .iv{font-family:var(--f-num);font-size:17px;min-width:30px}
+.intent .ic{font-size:17px;width:22px;text-align:center}
+.intent .iv{font-family:var(--f-num);font-size:17px;min-width:0;margin-right:4px}
+.intent .ii{display:flex;align-items:center;gap:2px;flex-shrink:0;white-space:nowrap}
+.intent .il{min-width:0}
 .intent .il{font-size:12px;color:var(--muted);font-style:italic}
 
 /* 플레이어 */
@@ -91,6 +93,10 @@ label.chk{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:1
 .gem .ord{position:absolute;top:-6px;right:-6px;background:var(--lamp);color:var(--lamp-ink);font-weight:700;font-size:11px;border-radius:999px;width:19px;height:19px;display:grid;place-items:center}
 .gem .dur{position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);font-size:10px;background:var(--stone);border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--fg);font-family:var(--f-num)}
 .gem.on{filter:brightness(.55)}
+.gem .lvl{position:absolute;top:-5px;left:-5px;background:var(--fg);color:var(--stone);font-weight:700;font-size:10.5px;border-radius:5px;padding:0 4px;font-family:var(--f-num)}
+.gem .ins{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font-size:10px;background:var(--stone);border:1px solid var(--lamp);color:var(--lamp);border-radius:4px;padding:0 4px;white-space:nowrap}
+.gem .ins.bad{border-color:var(--danger);color:var(--danger)}
+.gem .ins~.dur{bottom:auto;top:-6px;left:auto;right:-6px;transform:none}
 .gem.sm{width:24px;height:26px;cursor:default}
 .gem.sm .t{font-size:11px}
 .R{--gc:var(--r)}.B{--gc:var(--b)}.G{--gc:var(--g)}.Y{--gc:var(--y)}.K{--gc:var(--k)}.W{--gc:var(--w)}
@@ -126,6 +132,47 @@ details.panel summary::after{content:" ▾";color:var(--muted);font-size:13px}
 .aitem span{display:block;font-size:12.5px;color:var(--muted)}
 .aitem.off{opacity:.45;cursor:not-allowed}
 .chip.art{border-color:var(--lamp);color:var(--lamp)}
+.runbar{display:none}
+body.inrun .runbar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:var(--stone2);border:1px solid var(--lamp);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:13px}
+.runbar .rlabel{color:var(--lamp);font-family:var(--f-display);font-size:16px}
+.runbar .btn{padding:4px 10px;font-size:12.5px}
+body.inrun .setup,body.inrun .artbox{display:none}
+.rstat{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.rstat b{color:var(--fg)}
+.got{display:grid;gap:4px;background:var(--stone);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:13.5px}
+.choices{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin:6px 0 12px}
+.choice{display:flex;gap:12px;align-items:center;text-align:left;background:var(--stone);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--fg);font:inherit;cursor:pointer}
+button.choice:hover{border-color:var(--lamp)}
+.choice:disabled{opacity:.4;cursor:not-allowed}
+.choice.sm{padding:8px 10px}
+.choice .gem{flex-shrink:0;cursor:inherit}
+.choice .cl{display:grid;gap:2px;min-width:0}
+.choice .cl span{font-size:12.5px;color:var(--muted)}
+.choice .big{font-family:var(--f-display);font-size:22px;color:var(--lamp);min-width:52px;text-align:center}
+.path{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:4px}
+.path li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:8px;background:var(--stone)}
+.path li.done{opacity:.4}
+.path li.now{border:1px solid var(--lamp)}
+.path .pic{width:22px;text-align:center}
+.path .here{color:var(--lamp);font-size:12.5px}
+.map{position:relative;margin:8px 0 14px;max-width:520px;margin-inline:auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map line{stroke:var(--line);stroke-width:2}
+.map line.walk{stroke:var(--lamp)}
+.mnode{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--stone);color:var(--muted);font-size:16px;display:grid;place-items:center;padding:0;font-family:inherit}
+.mnode.safe{border-color:#3d6b4b}.mnode.mid{border-color:#7a6a3a}.mnode.hard{border-color:#7a3d3a}
+.mnode.elite,.mnode.boss{color:#f1b2ab}
+.mnode.av{color:var(--fg);cursor:pointer;box-shadow:0 0 0 3px rgba(231,178,91,.45);border-color:var(--lamp)}
+.mnode.sel{background:var(--lamp);color:var(--lamp-ink)}
+.mnode.done{opacity:.45}
+.mnode.cur{box-shadow:0 0 0 3px var(--fg)}
+.mnode.boss{width:48px;height:48px;font-size:22px}
+.mnode:disabled{cursor:default}
+.mlegend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted)}
+.mlegend .lg::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid;margin-right:4px;vertical-align:-1px}
+.mlegend .safe::before{border-color:#3d6b4b}.mlegend .mid::before{border-color:#7a6a3a}.mlegend .hard::before{border-color:#7a3d3a}
+.minfo{background:var(--stone);border:1px solid var(--lamp);border-radius:8px;padding:10px 12px}
+.choice .price{margin-left:auto;font-family:var(--f-num);color:var(--lamp);white-space:nowrap}
 .rules{position:fixed;inset:0;background:rgba(10,12,16,.78);z-index:30;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
 .rbox{background:var(--stone2);border:1px solid var(--line);border-radius:12px;max-width:760px;margin:0 auto;padding:18px 20px 22px}
 .rhead{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-16px;background:var(--stone2);padding:6px 0 10px;z-index:1}
@@ -164,7 +211,7 @@ details.panel summary::after{content:" ▾";color:var(--muted);font-size:13px}
   <div class="top">
     <div>
       <h1>보석 전투 프로토타입</h1>
-      <div class="sub">1스테이지 전투 프로토타입 v0.5</div>
+      <div class="sub">1스테이지 프로토타입 v0.8</div>
     </div>
     <div class="setup">
       <select id="enc" aria-label="전투 선택"></select>
@@ -179,9 +226,11 @@ details.panel summary::after{content:" ▾";color:var(--muted);font-size:13px}
       </select>
       <button class="btn" id="rulesbtn">게임 방법</button>
       <button class="btn primary" id="start">전투 시작</button>
+      <button class="btn primary" id="runbtn">런 시작</button>
     </div>
   </div>
 
+  <div class="runbar" id="runbar"></div>
   <div class="layout">
     <main>
       <details class="panel artbox" id="artbox">
@@ -189,7 +238,7 @@ details.panel summary::after{content:" ▾";color:var(--muted);font-size:13px}
         <div class="hint" style="margin:6px 0 4px">고른 아티팩트는 다음 전투 시작부터 적용됩니다.</div>
         <label class="chk" style="margin:4px 0 8px"><input type="checkbox" id="artup"> 강화된 상태로 사용</label>
         <div id="artlist"></div>
-        <div class="actions" style="margin-top:8px"><button class="btn" id="artnone">모두 해제</button><button class="btn" id="artrand">무작위 3개</button><button class="btn primary" id="artgo">이대로 전투 시작</button></div>
+        <div class="actions" style="margin-top:8px"><button class="btn" id="artnone">모두 해제</button><button class="btn" id="artrand">무작위 3개</button><button class="btn" id="artrand5">무작위 5개</button><button class="btn primary" id="artgo">이대로 전투 시작</button></div>
       </details>
       <div class="label">적 · 눌러서 대상 선택</div>
       <div class="enemies" id="enemies"></div>
@@ -214,7 +263,26 @@ details.panel summary::after{content:" ▾";color:var(--muted);font-size:13px}
  <div class="rbox">
   <div class="rhead"><h2 id="rtitle">게임 방법</h2><button class="btn primary" id="rclose">전투하러 가기</button></div>
   <p>보석을 조합해서 스킬을 쓰는 턴제 전투입니다. 적을 모두 쓰러뜨리면 승리, 내 HP가 0이 되면 패배입니다.</p>
-  <div class="toc"><a href="#r1">턴 흐름</a><a href="#r2">조합 만들기</a><a href="#r3">특수 조합</a><a href="#r4">과부하·연속 조합</a><a href="#r5">방어와 피해</a><a href="#r6">적의 의도</a><a href="#r9">아티팩트</a><a href="#r7">기타 규칙</a><a href="#r8">용어 사전</a></div>
+  <div class="toc"><a href="#r10">런 모드</a><a href="#r1">턴 흐름</a><a href="#r2">조합 만들기</a><a href="#r3">특수 조합</a><a href="#r4">과부하·연속 조합</a><a href="#r5">방어와 피해</a><a href="#r6">적의 의도</a><a href="#r9">아티팩트</a><a href="#r7">기타 규칙</a><a href="#r8">용어 사전</a></div>
+
+  <h3 id="r10">런 모드</h3>
+  <p>위쪽의 <b>런 시작</b>을 누르면 1스테이지를 처음부터 끝까지 진행합니다. HP, 덱, 아티팩트, 골드가 전투가 끝나도 그대로 이어지고, HP가 0이 되면 런이 끝납니다. <b>전투 시작</b>은 원하는 전투 하나만 골라서 연습하는 모드입니다.</p>
+  <ul>
+   <li><b>지도</b> : 11개 구간으로 되어 있고, 마지막 구간에 보스가 있습니다. 빛나는 장소 중 하나를 골라 이동하며, 지나간 길은 되돌아갈 수 없습니다. 장소를 누르면 위험도, 보상, 회복 가능 여부가 나옵니다.</li>
+   <li><b>시작 상태</b> : HP 60, AP 3, 보석 20개 (빨강 7, 파랑 7, 초록 6), 골드 0</li>
+  </ul>
+  <div class="rtab"><table>
+   <tr><th>장소</th><th>내용</th></tr>
+   <tr><td>⚔ 전투</td><td>골드 15~20, 보상 보석 3개 중 1개 선택 (받지 않으면 골드 +10), 10% 확률로 일반 아티팩트, 15% 확률로 보석 제거 기회</td></tr>
+   <tr><td>☠ 정예</td><td>골드 40, 희귀 아티팩트, 연마·각인이 붙은 보석 3개 또는 AP +1 중 선택, 70% 확률로 보석 제거 기회</td></tr>
+   <tr><td>⚖ 상점</td><td>보석과 아티팩트 구매, 보석 연마, 보석 제거, 체력 회복, 보석 판매</td></tr>
+   <tr><td>⛺ 휴식</td><td>체력 회복(최대 HP의 30%), 보석 연마, 보석 제거, 내구도 수리, 균열 제거, 전투 준비 중 하나</td></tr>
+   <tr><td>? 이벤트</td><td>선택에 따라 보상이나 대가가 생김. 언제나 그냥 떠나는 선택지가 있음</td></tr>
+   <tr><td>♛ 보스</td><td>원석의 군주. 이기면 보스 아티팩트 3개 중 1개 또는 AP +1</td></tr>
+  </table></div>
+  <p><b>연마</b> : 보석의 수치를 올립니다 (최대 3단계). 빨강은 1단계마다 피해 +2, 파랑은 방어 +2, 초록은 조합에 재생이나 중독이 있으면 턴당 +1, 없으면 적에게 닿는 조합은 대상 중독 2턴, 나에게 쓰는 조합은 재생 2턴(턴당 연마 단계)이 그 보석이 들어간 조합에 더해집니다. 노랑·검정·하양은 최대 내구도가 1 늘고 내구도가 완전히 회복됩니다. 손패에서는 보석 왼쪽 위에 +1처럼 표시됩니다.</p>
+  <p><b>각인</b> : 보석에 붙는 추가 효과입니다. 그 보석이 들어간 조합을 쓰면 발동하고, 보석 아래에 이름이 표시됩니다.</p>
+  <div class="rtab" id="insrules"></div>
 
   <h3 id="r1">한 턴의 흐름</h3>
   <ol>
@@ -273,36 +341,26 @@ details.panel summary::after{content:" ▾";color:var(--muted);font-size:13px}
    <tr><td>☠</td><td>나에게 상태이상을 검</td></tr>
    <tr><td>✚</td><td>회복이나 강화, 동료에게 방어 부여</td></tr>
    <tr><td>💎</td><td>내 손패의 보석을 빼앗음</td></tr>
+   <tr><td>↩ 4</td><td>반격 자세. 이 적을 공격하면 숫자만큼 피해를 돌려받음</td></tr>
    <tr><td>⛓</td><td>봉인되어 다음 행동을 못 함</td></tr>
   </table></div>
-  <p>보스는 숫자를 숨기고 아이콘과 대사만 보여줍니다.</p>
+  <p>정예와 보스는 <b>⚔ 11 🛡 10</b>처럼 공격과 방어를 한 번에 하는 행동도 씁니다. 아이콘이 여러 개 보이면 그 행동을 모두 한다는 뜻입니다. 보스는 숫자를 숨기고 아이콘과 대사만 보여줍니다.</p>
 
   <h3 id="r9">아티팩트</h3>
   <p>아티팩트는 전투 내내 자동으로 적용되는 장비입니다. 실제 게임에서는 전투 보상이나 상점에서 얻지만, 이 프로토타입에서는 적 카드 위의 <b>아티팩트</b> 칸에서 직접 골라 시험해 볼 수 있습니다.</p>
   <ul>
    <li>원하는 아티팩트를 체크하고 <b>이대로 전투 시작</b>을 누르면 그 전투부터 적용됩니다.</li>
    <li><b>강화된 상태로 사용</b>을 켜면 모든 아티팩트가 강화 효과로 바뀝니다. 실제 게임에서는 2스테이지부터 상점에서 아티팩트마다 한 번씩 강화할 수 있습니다.</li>
-   <li>전투 중에는 플레이어 칸에 보유 아티팩트가 표시됩니다. 결정 축적기는 색별로 쌓인 보너스를, 프리즘 코어는 지금까지 쓴 색의 수를 함께 보여줍니다.</li>
+   <li>전투 중에는 플레이어 칸에 보유 아티팩트가 표시되고, 마우스를 올리거나 길게 누르면 효과가 나옵니다. 결정 축적기는 색별로 쌓인 보너스를, 프리즘 코어는 지금까지 쓴 색의 수를 함께 보여줍니다.</li>
   </ul>
   <p>아티팩트는 등급마다 강해지는 방식이 다릅니다.</p>
   <div class="rtab"><table>
-   <tr><th>등급</th><th>특징</th><th>아티팩트</th></tr>
-   <tr><td>일반</td><td>항상 일정한 수치를 더해 줌</td><td>마력 결정, 단단한 원석</td></tr>
-   <tr><td>희귀</td><td>조건을 맞추거나 전투 중에 쌓일수록 강해짐</td><td>공명석, 치유의 씨앗, 방전 코일, 결정 축적기</td></tr>
-   <tr><td>보스</td><td>플레이 방식을 바꾸거나, 조건을 맞추면 효과가 배로 커짐</td><td>군주의 왕관, 불타는 심장, 프리즘 코어</td></tr>
+   <tr><th>등급</th><th>특징</th></tr>
+   <tr><td>일반</td><td>항상 일정한 수치를 더해 줌</td></tr>
+   <tr><td>희귀</td><td>조건을 맞추거나 특정 빌드(중독, 반격, 드로우 등)와 함께 쓰면 강해짐</td></tr>
+   <tr><td>보스</td><td>플레이 방식을 바꾸거나, 조건을 맞추면 효과가 배로 커짐</td></tr>
   </table></div>
-  <div class="rtab"><table>
-   <tr><th>아티팩트</th><th>효과</th><th>강화 시</th></tr>
-   <tr><td>마력 결정</td><td>AP +1</td><td>AP +2</td></tr>
-   <tr><td>단단한 원석</td><td>전투 시작 시 방어 6</td><td>방어 10</td></tr>
-   <tr><td>공명석</td><td>연속 조합 보너스 2배</td><td>3배</td></tr>
-   <tr><td>치유의 씨앗</td><td>조합으로 회복할 때 50% 확률로 상태이상 1개 해제</td><td>항상 해제</td></tr>
-   <tr><td>방전 코일</td><td>과부하 중에 쓰는 1~2개 조합의 주 효과 +3</td><td>+5</td></tr>
-   <tr><td>결정 축적기</td><td>같은 색으로 시작하는 조합을 쓸 때마다 이번 전투 동안 그 색 조합의 주 효과 +1씩 누적</td><td>+2씩 누적</td></tr>
-   <tr><td>군주의 왕관</td><td>삼중 조합의 과부하 1턴 감소 (최소 1턴)</td><td>삼중 조합을 쓰면 보석 1개 추가로 뽑기</td></tr>
-   <tr><td>불타는 심장</td><td>빨강으로 시작하는 조합의 피해가 적의 방어를 무시</td><td>그 피해 +2</td></tr>
-   <tr><td>프리즘 코어</td><td>한 전투에서 6가지 색을 모두 쓰면 그 전투 동안 조합의 주 효과 2배</td><td>5가지 색이면 발동</td></tr>
-  </table></div>
+  <div class="rtab" id="artrules"></div>
   <p class="hint">주 효과는 첫 번째 보석이 정하는 효과입니다. 빨강이면 피해, 파랑이면 방어, 초록이면 재생이나 중독입니다.</p>
 
   <h3 id="r7">기타 규칙</h3>
@@ -333,6 +391,8 @@ details.panel summary::after{content:" ▾";color:var(--muted);font-size:13px}
   <p class="hint">상태이상 옆의 "n턴"은 남은 지속시간입니다. 전투 화면의 상태 표시는 길게 누르거나 마우스를 올리면 설명이 나옵니다.</p>
  </div>
 </div>
+<div class="rules" id="scr" hidden></div>
+<div class="rules" id="deckov" hidden style="z-index:35"></div>
 <div class="over" id="over" hidden></div>
 
 <script>
@@ -432,56 +492,99 @@ const TIER={1:'단일',2:'이중',3:'삼중'};
 const ART=[
  {id:'mana',g:'일반',n:'마력 결정',d:'AP +1',u:'AP +2'},
  {id:'stone',g:'일반',n:'단단한 원석',d:'전투 시작 시 방어 6',u:'방어 10'},
+ {id:'edge',g:'일반',n:'날 선 원석',d:'빨강으로 시작하는 조합의 피해 +2',u:'+3'},
+ {id:'shell',g:'일반',n:'단단한 껍질',d:'파랑으로 시작하는 조합의 방어 +2',u:'+3'},
+ {id:'moss',g:'일반',n:'이끼 덮인 돌',d:'내가 거는 재생·중독 턴당 +1',u:'+2'},
+ {id:'compass',g:'일반',n:'노란 나침반',d:'턴 시작 손패 보충 기준 5개 → 6개',u:'7개'},
+ {id:'charm',g:'일반',n:'검은 부적',d:'검정으로 잃는 HP -1',u:'HP를 잃지 않음'},
+ {id:'feather',g:'일반',n:'하얀 깃털',d:'내가 거는 쇠약의 지속시간 +1턴',u:'+2턴'},
+ {id:'guard',g:'일반',n:'수호의 문장',d:'방어 성공 보너스(다음 턴 첫 공격) +2 → +4',u:'+6'},
+ {id:'kit',g:'일반',n:'응급 키트',d:'전투 중 처음으로 HP가 절반 이하가 되면 HP 8 회복',u:'HP 15 회복'},
  {id:'reso',g:'희귀',n:'공명석',d:'연속 조합 보너스 2배',u:'3배'},
  {id:'seed',g:'희귀',n:'치유의 씨앗',d:'조합으로 회복할 때 50% 확률로 상태이상 1개 해제',u:'100%'},
  {id:'coil',g:'희귀',n:'방전 코일',d:'과부하 중 단일·이중 조합 주 효과 +3',u:'+5'},
  {id:'accum',g:'희귀',n:'결정 축적기',d:'같은 색으로 시작하는 조합을 쓸 때마다 이번 전투 동안 그 색 조합 주 효과 +1',u:'+2'},
+ {id:'fang',g:'희귀',n:'독사의 송곳니',d:'내가 거는 중독의 지속시간 +1턴',u:'+2턴'},
+ {id:'rot',g:'희귀',n:'부패의 결정',d:'중독된 적에게 주는 직접 피해 +3',u:'+5'},
+ {id:'thorn',g:'희귀',n:'가시 갑옷',d:'반격 수치 +3',u:'+5'},
+ {id:'vamp',g:'희귀',n:'흡혈 보석',d:'빨강으로 시작하는 조합으로 준 피해의 20%만큼 회복',u:'30%'},
+ {id:'chain',g:'희귀',n:'연쇄 반응',d:'독 폭발 피해 1.5배',u:'2배'},
+ {id:'twin',g:'희귀',n:'쌍둥이 결정',d:'이중 조합의 주 효과 +3',u:'+5'},
+ {id:'mirror',g:'희귀',n:'거울 파편',d:'방어 성공 시 막은 피해의 50%를 공격자에게 돌려줌',u:'100%'},
+ {id:'hglass',g:'희귀',n:'노란 모래시계',d:'매 턴 시작 시 보석 1개 추가로 뽑기',u:'손패 최대 9개'},
+ {id:'spring',g:'희귀',n:'정화의 샘물',d:'매 턴 시작 시 내 상태이상 1개 자동 해제',u:'해제할 때 HP 2 회복'},
  {id:'crown',g:'보스',n:'군주의 왕관',d:'삼중 조합의 과부하 -1턴 (최소 1턴)',u:'삼중 조합 사용 시 드로우 1 추가'},
  {id:'heart',g:'보스',n:'불타는 심장',d:'빨강으로 시작하는 조합의 피해가 적 방어 무시',u:'그 피해 +2 추가'},
  {id:'prism',g:'보스',n:'프리즘 코어',d:'한 전투에서 6색을 모두 쓰면 그 전투 동안 조합 주 효과 2배',u:'5색이면 발동'},
+ {id:'pcrown',g:'보스',n:'독의 왕관',d:'적에게 중독을 다시 걸면 턴당 피해가 합산됨',u:'독 폭발 후에도 중독이 절반 남음'},
+ {id:'loop',g:'보스',n:'무한 회로',d:'과부하 중에도 삼중 조합 사용 가능, 대신 사용할 때 HP 4 손실',u:'HP 2 손실'},
+ {id:'giant',g:'보스',n:'거인의 심장',d:'최대 HP +20',u:'+30'},
+ {id:'echo',g:'보스',n:'메아리 보석',d:'전투의 첫 조합이 한 번 더 발동',u:'첫 두 조합'},
 ];
+const INS={R:[['bleed','출혈','피해를 주면 대상에게 출혈 2턴'],['pierce','관통','피해를 줄 때 대상의 방어 3 무시']],
+ B:[['remain','잔존','이 조합으로 얻은 방어의 절반이 다음 턴까지 유지'],['reflect','반사','이번 적 턴에 방어 성공하면 공격자에게 2 피해']],
+ G:[['grow','생장','이 조합의 재생·중독 지속시간 +1턴'],['toxic','독성','대상에게 중독 2턴 (턴당 2)']],
+ Y:[['seek','탐색','사용 후 덱에서 첫 보석과 같은 색 1개를 손패로'],['cycle','순환','사용 후 버림더미 대신 덱 맨 위로']],
+ K:[['amp','증폭','조합의 주 효과 +3, 자신 HP 2 손실'],['erode','침식','대상에게 취약 1스택, 이 보석 내구도 1 추가 소모']],
+ W:[['purify','정화','자신의 상태이상 1개 해제'],['bless','축복','자신에게 강화 1스택']]};
+const INSN={};for(const c in INS)for(const [id,n,d] of INS[c])INSN[id]={n,d};
+INSN.crack={n:'균열',d:'이 보석을 쓸 때마다 HP 2 손실'};
+const AIC={'mana': '🔮', 'stone': '🪨', 'edge': '🗡️', 'shell': '🐚', 'moss': '🌿', 'compass': '🧭', 'charm': '📿', 'feather': '🪶', 'guard': '🛡️', 'kit': '🩹', 'reso': '🔔', 'seed': '🌱', 'coil': '⚡', 'accum': '🔋', 'fang': '🐍', 'rot': '🍄', 'thorn': '🌵', 'vamp': '🩸', 'chain': '💥', 'twin': '♊', 'mirror': '🪞', 'hglass': '⏳', 'spring': '💧', 'crown': '👑', 'heart': '❤️\u200d🔥', 'prism': '🌈', 'pcrown': '☠️', 'loop': '♾️', 'giant': '🫀', 'echo': '🔁'};
+const artN=a=>`${AIC[a.id]||''} ${a.n}`;
 const has=id=>S.art.has(id);
+function poisonE(e,dur,pot){
+  if(e.hp<=0)return;
+  if(has('moss'))pot+=up()?2:1;
+  if(has('fang'))dur+=up()?2:1;
+  const s0=e.st.poison;
+  if(s0&&has('pcrown')){s0.pot+=pot;s0.dur=Math.max(s0.dur,dur)}
+  else addSt(e,'poison',dur,pot,false);
+}
+function weakE(e,dur,n){if(e.hp<=0)return;if(has('feather'))dur+=up()?2:1;addSt(e,'weak',dur,n,false)}
+function kitCheck(){if(has('kit')&&!S.kitUsed&&P.hp>0&&P.hp<=P.max/2){S.kitUsed=1;const n=heal(P,up()?15:8);log(`응급 키트: HP +${n}`,'h')}}
 const up=()=>S.artUp;
 // 적
 const A=(o)=>o;
 const ED={
- slime:{name:'보석 슬라임',hp:34,spd:8,tier:'일반',pattern:[
-   A({name:'몸통 박치기',dmg:8,line:'슬라임이 몸을 웅크린다…'}),
-   A({name:'점액 분사',dmg:5,pst:['weak',2,1],line:'끈적한 점액이 부글거린다.'}),
+ slime:{name:'보석 슬라임',hp:36,spd:8,tier:'일반',pattern:[
+   A({name:'몸통 박치기',dmg:13,line:'슬라임이 몸을 웅크린다…'}),
+   A({name:'점액 분사',dmg:9,pst:['weak',2,1],line:'끈적한 점액이 부글거린다.'}),
    A({name:'굳기',block:8,line:'슬라임의 표면이 단단해진다.'})]},
  bandit:{name:'광산 도적',hp:36,spd:12,tier:'일반',pattern:[
-   A({name:'베기',dmg:9,line:'도적이 칼을 고쳐 쥔다.'}),
-   A({name:'연속 찌르기',dmg:3,hits:3,line:'도적의 눈빛이 날카로워진다.'}),
-   A({name:'숨 고르기',block:6,line:'도적이 거리를 벌린다.'})]},
- golem:{name:'결정 골렘',hp:40,spd:6,tier:'일반',pattern:[
-   A({name:'웅크리기',block:12,line:'골렘의 표면이 단단하게 굳어간다.'}),
-   A({name:'내려찍기',dmg:11,line:'골렘이 거대한 팔을 높이 들어 올린다.'}),
-   A({name:'짓누르기',dmg:7,line:'골렘이 천천히 몸을 기울인다.'})]},
- sealer:{name:'봉인 수습생',hp:30,spd:9,tier:'일반',pattern:[
-   A({name:'봉인 문양',pst:['seal',1,1],line:'허공에 문양이 그려진다.'}),
-   A({name:'마력탄',dmg:8,line:'수습생의 손끝에 빛이 모인다.'}),
-   A({name:'마력탄',dmg:8,line:'수습생의 손끝에 빛이 모인다.'})]},
- rat:{name:'보석 쥐',hp:12,spd:11,tier:'졸개',pattern:[A({name:'갉아먹기',dmg:4,line:'쥐가 이빨을 드러낸다.'})]},
- spirit:{name:'수호 정령',hp:10,spd:7,tier:'졸개',pattern:[
+   A({name:'베기',dmg:11,line:'도적이 칼을 고쳐 쥔다.'}),
+   A({name:'연속 찌르기',dmg:4,hits:3,line:'도적의 눈빛이 날카로워진다.'}),
+   A({name:'숨 고르기',block:8,line:'도적이 거리를 벌린다.'})]},
+ golem:{name:'결정 골렘',hp:42,spd:6,tier:'일반',pattern:[
+   A({name:'웅크리기',block:10,line:'골렘의 표면이 단단하게 굳어간다.'}),
+   A({name:'내려찍기',dmg:16,line:'골렘이 거대한 팔을 높이 들어 올린다.'}),
+   A({name:'짓누르기',dmg:11,line:'골렘이 천천히 몸을 기울인다.'})]},
+ sealer:{name:'봉인 수습생',hp:32,spd:9,tier:'일반',pattern:[
+   A({name:'봉인 문양',dmg:4,pst:['seal',1,1],line:'허공에 문양이 그려진다.'}),
+   A({name:'마력탄',dmg:9,line:'수습생의 손끝에 빛이 모인다.'}),
+   A({name:'마력탄',dmg:9,line:'수습생의 손끝에 빛이 모인다.'})]},
+ rat:{name:'보석 쥐',hp:14,spd:11,tier:'졸개',pattern:[A({name:'갉아먹기',dmg:4,line:'쥐가 이빨을 드러낸다.'})]},
+ spirit:{name:'수호 정령',hp:12,spd:7,tier:'졸개',pattern:[
    A({name:'보호막 부여',allyBlock:5,line:'정령이 동료 주위를 맴돈다.'}),
-   A({name:'정령탄',dmg:3,line:'정령이 희미하게 빛난다.'})]},
- bug:{name:'독 벌레',hp:14,spd:10,tier:'졸개',pattern:[
+   A({name:'정령탄',dmg:5,line:'정령이 희미하게 빛난다.'})]},
+ bug:{name:'독 벌레',hp:15,spd:10,tier:'졸개',pattern:[
    A({name:'독침',dmg:2,pst:['poison',2,3],line:'벌레의 꼬리 끝이 젖어 있다.'}),
-   A({name:'웅크리기',block:4,line:'벌레가 껍질 속으로 숨는다.'})]},
- knight:{name:'균열 기사',hp:66,spd:10,tier:'정예',ai:'knight',acts:{
-   slash:A({id:'slash',name:'대검 베기',dmg:12,line:'기사가 대검을 높이 든다.'}),
-   shield:A({id:'shield',name:'방패 올리기',block:12,counter:3,icon:'def',line:'기사가 방패 뒤로 몸을 숨긴다.'}),
-   brk:A({id:'brk',name:'갑옷 깨기',dmg:6,pst:['vuln',2,1],line:'기사가 당신의 빈틈을 노린다.'}),
-   resolve:A({id:'resolve',name:'결의',block:10,sst:['str',3,1],icon:'buff',line:'기사의 눈에 결의가 서린다.'})}},
+   A({name:'웅크리기',block:5,line:'벌레가 껍질 속으로 숨는다.'})]},
+ knight:{name:'균열 기사',hp:56,spd:10,tier:'정예',ai:'knight',acts:{
+   slash:A({id:'slash',name:'대검 베기',dmg:18,line:'기사가 대검을 높이 든다.'}),
+   rush:A({id:'rush',name:'방패 돌진',dmg:11,block:10,line:'기사가 방패를 앞세우고 달려든다.'}),
+   guard:A({id:'guard',name:'반격 자세',block:12,counter:4,line:'기사가 방패 뒤에서 칼끝을 겨눈다.'}),
+   brk:A({id:'brk',name:'갑옷 깨기',dmg:9,pst:['vuln',2,1],line:'기사가 당신의 빈틈을 노린다.'}),
+   resolve:A({id:'resolve',name:'결의',block:12,sst:['str',3,1],line:'기사의 눈에 결의가 서린다.'})}},
  devourer:{name:'보석 포식자',hp:62,spd:9,tier:'정예',ai:'devourer',acts:{
-   bite:A({id:'bite',name:'물어뜯기',dmg:10,line:'포식자가 입을 크게 벌린다.'}),
-   swallow:A({id:'swallow',name:'보석 삼키기',swallow:1,line:'포식자가 당신의 보석을 노려본다.'}),
-   digest:A({id:'digest',name:'소화',heal:8,line:'포식자가 배를 쓰다듬는다.'})}},
+   bite:A({id:'bite',name:'물어뜯기',dmg:17,line:'포식자가 입을 크게 벌린다.'}),
+   gulp:A({id:'gulp',name:'삼키며 물기',dmg:9,swallow:1,line:'포식자가 당신의 보석을 노려본다.'}),
+   shell:A({id:'shell',name:'딱딱한 비늘',dmg:8,block:10,line:'포식자의 비늘이 곤두선다.'}),
+   digest:A({id:'digest',name:'소화',heal:10,block:6,line:'포식자가 배를 쓰다듬는다.'})}},
  boss:{name:'원석의 군주',hp:100,spd:9,tier:'보스',ai:'boss',acts:{
    strike:A({id:'strike',name:'원석 강타',dmg:14,line:'군주가 원석 주먹을 쥔다.'}),
-   wall:A({id:'wall',name:'결정 방벽',block:12,line:'결정 벽이 솟아오른다.'}),
+   wall:A({id:'wall',name:'결정 방벽',dmg:6,block:12,line:'결정 벽이 솟아오르며 파편이 튄다.'}),
    chain:A({id:'chain',name:'연쇄 결정',dmg:7,hits:2,line:'보석 조각들이 공중에 떠오른다.'}),
-   mend:A({id:'mend',name:'결정 회복',heal:8,block:6,icon:'sup',line:'군주의 균열이 메워진다.'}),
+   mend:A({id:'mend',name:'결정 회복',heal:8,block:6,line:'군주의 균열이 메워진다.'}),
    rift:A({id:'rift',name:'균열 파동',dmg:20,selfLose:4,line:'군주의 몸에서 검은 균열이 번진다.'}),
    wrath:A({id:'wrath',name:'군주의 분노',dmg:17,block:10,overload:1,line:'군주의 세 보석이 한꺼번에 빛난다.'})}},
 };
@@ -507,21 +610,28 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(RNG()*(i+1));
 const zeroPend=()=>({fixed:0,dmg:0,blockStart:0,draw:0,first:0,blockHeal:0});
 function log(t,c){S.log.push({t,c})}
 
-function newBattle(encIdx,ap,rare,mul,arts,artUp){
+function newBattle(encIdx,ap,rare,mul,arts,artUp,run,encList){
   mul=mul||[1,1];arts=new Set(arts||[]);
   uid=0;
-  S={art:arts,artUp:!!artUp,accum:{R:0,B:0,G:0},colors:new Set(),prism:false,ap:ap+(arts.has('mana')?(artUp?2:1):0),baseAp:ap,atkMul:mul[0],hpMul:mul[1],enc:encIdx,turn:0,phase:'player',actions:0,sel:[],target:0,log:[],over:null,
+  S={art:arts,artUp:!!artUp,accum:{R:0,B:0,G:0},colors:new Set(),prism:false,ap:ap+(arts.has('mana')?(artUp?2:1):0),baseAp:ap,atkMul:mul[0],hpMul:mul[1],enc:encIdx,isRun:!!run,encName:encList?encList.name:ENC[encIdx].name,turn:0,phase:'player',actions:0,sel:[],target:0,log:[],over:null,
      deck:[],hand:[],discard:[],ex:[],lastColor:null,combos:0,blockGained:0,usedBlue:false,
      lastDefensive:false,lastBlockGained:0,stats:{taken:0,t:{1:0,2:0,3:0}}};
-  P={name:'플레이어',hp:60,max:60,block:0,spd:10,st:{},pend:zeroPend(),now:zeroPend()};
-  const g=c=>({id:++uid,c,dur:RARE.has(c)?3:0});
+  const mhp=run?run.max:60+(arts.has('giant')?(artUp?30:20):0);
+  P={name:'플레이어',hp:run?Math.min(run.hp,mhp):mhp,max:mhp,block:0,spd:10,st:{},pend:zeroPend(),now:zeroPend()};
+  S.handMax=arts.has('hglass')&&artUp?9:8;S.echo=arts.has('echo')?(artUp?2:1):0;S.kitUsed=0;
+  if(run){S.deck=run.deck.filter(x=>!(RARE.has(x.c)&&x.dur<=0));uid=Math.max(0,...run.deck.map(x=>x.id))}
+  else{
+  const g=c=>({id:++uid,c,dur:RARE.has(c)?3:0,max:3,lvl:0,ins:null});
   for(let i=0;i<7;i++)S.deck.push(g('R'));
   for(let i=0;i<7;i++)S.deck.push(g('B'));
   for(let i=0;i<6;i++)S.deck.push(g('G'));
   if(rare){S.deck.push(g('Y'),g('K'),g('W'))}
+  }
   shuffle(S.deck);
-  S.enemies=ENC[encIdx].e.map((id,i)=>{const d=ED[id];return{key:id,idx:i,def:d,name:d.name,hp:Math.round(d.hp*mul[1]),max:Math.round(d.hp*mul[1]),block:0,spd:d.spd,st:{},pend:{first:0},now:{first:0},pi:0,flags:{},last:null,intent:null}});
-  log('['+ENC[encIdx].name+']','h');
+  S.enemies=(encList?encList.e:ENC[encIdx].e).map((id,i)=>{const d=ED[id];return{key:id,idx:i,def:d,name:d.name,hp:Math.round(d.hp*mul[1]),max:Math.round(d.hp*mul[1]),block:0,spd:d.spd,st:{},pend:{first:0},now:{first:0},pi:0,flags:{},last:null,intent:null}});
+  log('['+S.encName+']','h');
+  S.ovImm=run&&run.ovImm?1:0;if(run)run.ovImm=0;
+  if(run&&run.prep){run.prep=0;P.pend.blockStart+=10;log('전투 준비: 첫 턴 방어 +10')}
   draw(8);
   S.enemies.forEach(e=>e.intent=chooseIntent(e));
   const fast=Math.max(...S.enemies.map(e=>e.spd));
@@ -534,7 +644,7 @@ function newBattle(encIdx,ap,rare,mul,arts,artUp){
 function draw(n){
   let d=0;
   for(let i=0;i<n;i++){
-    if(S.hand.length>=8)break;
+    if(S.hand.length>=S.handMax)break;
     if(!S.deck.length){if(!S.discard.length)break;S.deck=shuffle(S.discard);S.discard=[];log('버림더미를 섞어 덱으로 되돌렸다.')}
     S.hand.push(S.deck.pop());d++;
   }
@@ -554,17 +664,21 @@ function tick(u){for(const k of Object.keys(u.st)){const s=u.st[k];if(s.fresh){s
 
 function hit(att,def,amt,pierce){
   if(def.hp<=0)return 0;
+  if(att===P&&def.st.poison&&has('rot'))amt+=up()?5:3;
+  const pk=att===P&&S.pierceN?Math.min(def.block,S.pierceN):0;def.block-=pk;
   if(def.st.inv){log(`${att.name} → ${def.name}: 무적으로 막음`);return 0}
   let d=Math.max(0,amt+stk(def,'vuln')*2-(def.st.ward?def.st.ward.pot:0));
   let dealt=0,txt;
   if(d===0)txt='피해 없음';
   else if(pierce){dealt=d;def.hp=Math.max(0,def.hp-dealt);txt=`${dealt} 피해 (방어 무시)`}
-  else if(def.block>=d){def.block-=d;def.pend.first+=2;txt=`방어 성공 (방어 -${d}, 다음 턴 첫 공격 +2)`}
+  else if(def.block>=d){def.block-=d;const gb=def===P&&has('guard')?(up()?6:4):2;def.pend.first+=gb;txt=`방어 성공 (방어 -${d}, 다음 턴 첫 공격 +${gb})`;if(def===P&&P.reflect&&att.hp>0){att.hp=Math.max(0,att.hp-P.reflect);txt+=`, 반사 ${P.reflect}`}if(def===P&&has('mirror')&&att.hp>0){const r=up()?d:Math.floor(d/2);if(r>0){att.hp=Math.max(0,att.hp-r);txt+=`, 거울 파편 ${r} 반사`;if(att.hp<=0)txt+=` (${att.name} 쓰러짐)`}}}
   else{dealt=d-def.block;def.block=0;def.hp=Math.max(0,def.hp-dealt);txt=`${dealt} 피해`}
   log(`${att.name} → ${def.name}: ${txt}`,def===P&&dealt?'bad':'');
   if(def===P)S.stats.taken+=dealt;
   if(def.hp<=0)log(`${def.name} 쓰러짐`,'h');
-  if(def.st.counter&&amt>0&&att.hp>0&&def.hp>0){const c=def.st.counter.pot;att.hp=Math.max(0,att.hp-c);log(`${def.name}의 반격: ${att.name}에게 ${c} 피해`);if(att===P)S.stats.taken+=c;if(att.hp<=0)log(`${att.name} 쓰러짐`,'h');const on=def.st.counter.on||{};if(att.hp>0&&on.poison){addSt(att,'poison',2,3,false);log(`반격 적중: ${att.name} 중독`)}if(att.hp>0&&on.weak){addSt(att,'weak',2,1,false);log(`반격 적중: ${att.name} 쇠약`)}}
+  if(def.st.counter&&amt>0&&att.hp>0&&def.hp>0){const c=def.st.counter.pot;att.hp=Math.max(0,att.hp-c);log(`${def.name}의 반격: ${att.name}에게 ${c} 피해`);if(att===P)S.stats.taken+=c;if(att.hp<=0)log(`${att.name} 쓰러짐`,'h');const on=def.st.counter.on||{};if(att.hp>0&&on.poison){poisonE(att,2,3);log(`반격 적중: ${att.name} 중독`)}if(att.hp>0&&on.weak){weakE(att,2,1);log(`반격 적중: ${att.name} 쇠약`)}}
+  def.block+=pk;
+  if(def===P)kitCheck();
   return dealt;
 }
 function loseHP(u,n,canKill){const m=canKill?0:1;const before=u.hp;u.hp=Math.max(Math.min(m,u.hp),u.hp-n);if(u===P)S.stats.taken+=before-u.hp;return before-u.hp}
@@ -575,13 +689,15 @@ const maxEnemySpd=()=>Math.max(0,...living().map(e=>e.spd));
 function startPlayerTurn(){
   S.turn++;S.phase='player';
   if(P.pend.blockHeal&&P.block>0&&P.hp>0){const n=heal(P,P.block);log(`회복 방벽: 남은 방어로 HP +${n}`)}
-  P.block=0;P.now={...P.pend};P.pend=zeroPend();
+  P.block=0;P.reflect=0;P.now={...P.pend};P.pend=zeroPend();
   log(`[${S.turn}턴]`,'h');
   if(P.now.blockStart){P.block+=P.now.blockStart;log(`턴 시작 방어 +${P.now.blockStart}`)}
-  if(P.st.poison){const n=loseHP(P,P.st.poison.pot,true);log(`중독: HP -${n}`,'bad')}
+  if(P.st.poison){const n=loseHP(P,P.st.poison.pot,true);log(`중독: HP -${n}`,'bad');kitCheck()}
+  if(has('spring')){for(const k of NEG)if(P.st[k]){delete P.st[k];log(`정화의 샘물: ${STN[k]} 해제`);if(up())heal(P,2);break}}
   if(P.st.regen){const n=heal(P,P.st.regen.pot);if(n)log(`재생: HP +${n}`)}
   if(checkEnd())return;
-  const base=S.hand.length<5?5-S.hand.length:1;
+  const th=5+(has('compass')?(up()?2:1):0);
+  const base=(S.hand.length<th?th-S.hand.length:1)+(has('hglass')?1:0);
   const n=draw(Math.max(0,base+P.now.draw));
   log(`드로우 ${n}개`);
   S.actions=1;
@@ -600,46 +716,70 @@ function validate(){
   if(S.sel.length>maxSlots())return{err:`봉인 상태: 이번 턴은 보석 ${maxSlots()}개까지만 넣을 수 있습니다.`};
   const key=keyOf(S.sel);
   if(!'RBG'.includes(key[0]))return{err:'첫 번째 보석은 빨강·파랑·초록만 올 수 있습니다.'};
-  if(key.length===3&&P.st.overload)return{err:'마력 회로 과부하 중이라 삼중 조합을 쓸 수 없습니다.'};
+  if(key.length===3&&P.st.overload&&!has('loop'))return{err:'마력 회로 과부하 중이라 삼중 조합을 쓸 수 없습니다.'};
   return{key};
 }
 
+function cloneOps(e){return e.map(o=>o.map(x=>Array.isArray(x)?x.map(y=>Array.isArray(y)?[...y]:y):(x&&typeof x==='object'?{...x}:x)))}
+function gemMods(def,gems){
+  const lv=c=>gems.filter(g=>g.c===c).reduce((t,g)=>t+(g.lvl||0),0);
+  const ins=gems.map(g=>g.ins).filter(Boolean),notes=[];
+  const find=types=>def.e.find(o=>types.includes(o[0]));
+  const r=lv('R')*2,b=lv('B')*2,gg=lv('G');
+  if(r){const o=find(['dmg','bash','dmgAll','dmgCond','counter','burst']);if(o){o[1]+=r;notes.push(`연마 피해 +${r}`)}}
+  if(b){const o=find(['blk']);if(o){o[1]+=b;notes.push(`연마 방어 +${b}`)}}
+  if(gg){const o=def.e.find(o=>o[0]==='regen'||o[0]==='poison'||((o[0]==='tst'||o[0]==='ast'||o[0]==='sst')&&(o[1]==='poison'||o[1]==='regen')));
+    if(o&&(o[0]==='regen'||o[0]==='poison'||typeof o[3]==='number')){if(o[0]==='regen'||o[0]==='poison')o[2]+=gg;else o[3]+=gg;notes.push(`연마 재생·중독 턴당 +${gg}`)}
+    else{const foe=def.e.some(o=>['dmg','bash','dmgAll','dmgCond','counter','burst','tst','ast'].includes(o[0]));
+      if(foe){def.e.push(['tst','poison',2,gg]);notes.push(`연마 대상 중독 2턴 (턴당 ${gg})`)}
+      else{def.e.push(['regen',2,gg]);notes.push(`연마 재생 2턴 (턴당 ${gg})`)}}}
+  if(ins.includes('grow'))for(const o of def.e){if(o[0]==='regen'||o[0]==='poison')o[1]+=1;else if((o[0]==='tst'||o[0]==='ast'||o[0]==='sst')&&(o[1]==='poison'||o[1]==='regen'))o[2]+=1}
+  for(const id of ins)if(id==='amp'){const o=find(['dmg','bash','dmgAll','dmgCond','blk','regen','poison']);if(o){if(o[0]==='regen'||o[0]==='poison')o[2]+=1;else o[1]+=3}def.e.push(['lose',2])}
+  for(const id of ins)notes.push(`각인 ${INSN[id].n}`);
+  return{ins,notes};
+}
 function play(){
   const r=validate();if(!r.key)return;
-  const key=r.key,gems=S.sel.slice(),def=getCombo(key),tier=key.length;
+  const key=r.key,gems=S.sel.slice(),def0=getCombo(key),tier=key.length;
+  const def={...def0,e:cloneOps(def0.e)};
+  const gm=gemMods(def,gems);
   const target=living()[S.target]||living()[0];
   S.hand=S.hand.filter(g=>!gems.includes(g));S.sel=[];
   const streak=key[0]===S.lastColor?key[0]:null;
   if(def.special&&!FOUND.has(key)){FOUND.add(key);saveFound();log(`특수 조합 발견: ${def.n}`,'h')}
   log(`[${TIER[tier]}${def.special?' · 특수':''}] ${def.n} (${gems.map(g=>COL[g.c].k).join('-')})`,'h');
   if(streak)log(`연속 조합 보너스 (${COL[streak].n})`);
-  const ctx={main:false,dmgFirst:true,healFirst:true};
+  const ctx={main:false,dmgFirst:true,healFirst:true,blkFirst:true};
+  const vamp=dealt=>{ctx.dealt=(ctx.dealt||0)+dealt;if(has('vamp')&&key[0]==='R'&&dealt>0){const h=Math.floor(dealt*(up()?.3:.2));if(h>0)log(`흡혈 보석: HP +${heal(P,h)}`)}};
   const sMul=has('reso')?(up()?3:2):1;
-  const coilB=(has('coil')&&P.st.overload&&tier<=2)?(up()?5:3):0;
+  const loopUse=tier===3&&P.st.overload&&has('loop');
+  const coilB=((has('coil')&&P.st.overload&&tier<=2)?(up()?5:3):0)+((has('twin')&&tier===2)?(up()?5:3):0);
   const accB=has('accum')?S.accum[key[0]]:0;
   const pierce=has('heart')&&key[0]==='R';
   const M=n=>{if(ctx.main)return n;ctx.main=true;let x=n+P.now.fixed+coilB+accB;P.now.fixed=0;if(S.prism)x*=2;return x};
-  const dmgAmt=n=>{let d=n;if(ctx.dmgFirst){ctx.dmgFirst=false;d+=P.now.dmg+P.now.first+(streak==='R'?2*sMul:0);P.now.dmg=0;P.now.first=0}if(pierce&&up())d+=2;d+=stk(P,'str')*2-stk(P,'weak')*2;return Math.max(0,d)};
+  const dmgAmt=n=>{let d=n;if(ctx.dmgFirst){ctx.dmgFirst=false;d+=P.now.dmg+P.now.first+(streak==='R'?2*sMul:0)+(has('edge')&&key[0]==='R'?(up()?3:2):0);P.now.dmg=0;P.now.first=0}if(pierce&&up())d+=2;d+=stk(P,'str')*2-stk(P,'weak')*2;return Math.max(0,d)};
   const seed=()=>{if(has('seed')&&(up()||RNG()<.5)){for(const k of NEG)if(P.st[k]){delete P.st[k];log(`치유의 씨앗: ${STN[k]} 해제`);break}}};
-  for(const op of def.e){
+  S.pierceN=gm.ins.filter(x=>x==='pierce').length*3;const bg0=S.blockGained;
+  const reps=S.echo>0?2:1;if(S.echo>0){S.echo--;log('메아리 보석: 이 조합이 한 번 더 발동','h')}
+  for(let rp=0;rp<reps;rp++)for(const op of def.e){
     const [o,a,b,c2,d2]=op;
     switch(o){
-      case 'dmg':{hit(P,target,dmgAmt(M(amt(a,b))),pierce);break}
-      case 'dmgAll':{const n=dmgAmt(M(v(a,b)));living().forEach(e=>hit(P,e,n,pierce));break}
-      case 'dmgCond':{const cond=target.st.weak||target.st.vuln;hit(P,target,dmgAmt(M(v(a,b))+(cond?v(c2,d2):0)),pierce);break}
-      case 'blk':{const n=M(amt(a,b));P.block+=n;S.blockGained+=n;log(`방어 +${n}`);break}
+      case 'dmg':{vamp(hit(P,target,dmgAmt(M(amt(a,b))),pierce));break}
+      case 'dmgAll':{const n=dmgAmt(M(v(a,b)));living().forEach(e=>vamp(hit(P,e,n,pierce)));break}
+      case 'dmgCond':{const cond=target.st.weak||target.st.vuln;vamp(hit(P,target,dmgAmt(M(v(a,b))+(cond?v(c2,d2):0)),pierce));break}
+      case 'blk':{let n=M(amt(a,b));if(ctx.blkFirst&&has('shell')&&key[0]==='B')n+=up()?3:2;ctx.blkFirst=false;P.block+=n;S.blockGained+=n;log(`방어 +${n}`);break}
       case 'heal':{let n=M(amt(a,b));if(ctx.healFirst&&streak==='G')n+=2*sMul;ctx.healFirst=false;log(`회복 +${heal(P,n)}`);seed();break}
       case 'ward':{const n=M(amt(a,b));addSt(P,'ward',c2,n,true);log(`받는 피해 -${n} (${c2}턴)`);break}
-      case 'bash':{const n=dmgAmt(M(a));hit(P,target,n,pierce);const bb=Math.floor(n/2);P.block+=bb;S.blockGained+=bb;log(`방패 치기: 방어 +${bb}`);break}
-      case 'counter':{addSt(P,'counter',1,a,true);P.st.counter.on={...(P.st.counter.on||{}),...b};log(`반격 ${a} 준비`);break}
+      case 'bash':{const n=dmgAmt(M(a));vamp(hit(P,target,n,pierce));const bb=Math.floor(n/2);P.block+=bb;S.blockGained+=bb;log(`방패 치기: 방어 +${bb}`);break}
+      case 'counter':{addSt(P,'counter',1,a+(has('thorn')?(up()?5:3):0),true);P.st.counter.on={...(P.st.counter.on||{}),...b};log(`반격 ${a} 준비`);break}
       case 'blockHeal':P.pend.blockHeal=1;break;
-      case 'regen':{let n=M(b);if(ctx.healFirst&&streak==='G')n+=sMul;ctx.healFirst=false;addSt(P,'regen',a,n,true);log(`재생 ${a}턴 (턴당 ${n})`);seed();break}
-      case 'poison':{let n=M(b);if(ctx.healFirst&&streak==='G')n+=sMul;ctx.healFirst=false;if(target.hp>0){addSt(target,'poison',a,n,false);log(`${target.name}: 중독 ${a}턴 (턴당 ${n})`)}break}
-      case 'burst':{const ps=target.st.poison;let n=(ps?ps.pot*ps.dur:0)+a;n=M(n);delete target.st.poison;if(n>0){loseHP(target,n,true);log(`독 폭발: ${target.name}에게 ${n} 피해`);if(target.hp<=0)log(`${target.name} 쓰러짐`,'h')}else log('독 폭발: 터뜨릴 중독이 없음');break}
+      case 'regen':{let n=M(b);if(ctx.healFirst&&streak==='G')n+=sMul;ctx.healFirst=false;if(has('moss'))n+=up()?2:1;addSt(P,'regen',a,n,true);log(`재생 ${a}턴 (턴당 ${P.st.regen.pot})`);seed();break}
+      case 'poison':{let n=M(b);if(ctx.healFirst&&streak==='G')n+=sMul;ctx.healFirst=false;if(target.hp>0){poisonE(target,a,n);log(`${target.name}: 중독 ${a}턴 (턴당 ${n})`)}break}
+      case 'burst':{const ps=target.st.poison;let n=(ps?ps.pot*ps.dur:0)+a;if(has('chain'))n=Math.floor(n*(up()?2:1.5));n=M(n);const keep=ps&&has('pcrown')&&up()?{dur:2,pot:Math.max(1,Math.floor(ps.pot/2))}:null;delete target.st.poison;if(keep)target.st.poison={...keep,stacks:0,fresh:false};if(n>0){loseHP(target,n,true);log(`독 폭발: ${target.name}에게 ${n} 피해`);if(target.hp<=0)log(`${target.name} 쓰러짐`,'h')}else log('독 폭발: 터뜨릴 중독이 없음');break}
       case 'transfer':{let c=0;for(const k of NEG)if(P.st[k]){if(target.hp>0)target.st[k]={...P.st[k],fresh:false};delete P.st[k];c++}log(c?`전이: 상태이상 ${c}개를 ${target.name}에게 옮김`:'전이: 옮길 상태이상이 없음');break}
-      case 'lose':{const n=loseHP(P,amt(a,b),false);log(`페널티: HP -${n}`,'bad');break}
-      case 'tst':{if(target.hp>0){addSt(target,a,b,val(c2),false);log(`${target.name}: ${STN[a]}`)}break}
-      case 'ast':{living().forEach(e=>addSt(e,a,b,val(c2),false));log(`적 전체: ${STN[a]}`);break}
+      case 'lose':{let ln=amt(a,b);if(has('charm'))ln=up()?0:Math.max(0,ln-1);const n=loseHP(P,ln,false);log(`페널티: HP -${n}`,'bad');break}
+      case 'tst':{if(target.hp>0){if(a==='poison')poisonE(target,b,val(c2));else if(a==='weak')weakE(target,b,val(c2));else addSt(target,a,b,val(c2),false);log(`${target.name}: ${STN[a]}`)}break}
+      case 'ast':{living().forEach(e=>{if(a==='poison')poisonE(e,b,val(c2));else if(a==='weak')weakE(e,b,val(c2));else addSt(e,a,b,val(c2),false)});log(`적 전체: ${STN[a]}`);break}
       case 'sst':{addSt(P,a,b,val(c2),true);log(`자신: ${STN[a]}`);break}
       case 'draw':{log(`드로우 ${draw(a)}개`);break}
       case 'nextFixed':P.pend.fixed+=a;break;
@@ -654,16 +794,32 @@ function play(){
   if(streak==='B'){addSt(P,'ward',1,sMul,true);log(`연속 조합: 받는 피해 -${sMul}`)}
   if(tier===2&&gems.some(g=>g.c==='W')&&P.st.overload){P.st.overload.dur--;log('하양: 과부하 1턴 감소');if(P.st.overload.dur<=0)delete P.st.overload}
   if(P.st.bleed&&P.hp>0){const n=loseHP(P,P.st.bleed.pot,true);log(`출혈: HP -${n}`,'bad')}
+  S.pierceN=0;
+  for(const id of gm.ins){
+    if(id==='bleed'&&ctx.dealt>0&&target.hp>0){addSt(target,'bleed',2,2,false);log(`각인 출혈: ${target.name} 출혈`)}
+    if(id==='toxic'&&target.hp>0){poisonE(target,2,2);log(`각인 독성: ${target.name} 중독`)}
+    if(id==='erode'&&target.hp>0){addSt(target,'vuln',2,1,false);log(`각인 침식: ${target.name} 취약`)}
+    if(id==='purify'){for(const k of NEG)if(P.st[k]){delete P.st[k];log(`각인 정화: ${STN[k]} 해제`);break}}
+    if(id==='bless'){addSt(P,'str',2,1,true);log('각인 축복: 강화 1스택')}
+    if(id==='remain'){const h=Math.floor((S.blockGained-bg0)/2);if(h>0){P.pend.blockStart+=h;log(`각인 잔존: 다음 턴 방어 +${h}`)}}
+    if(id==='reflect'){P.reflect=(P.reflect||0)+2;log('각인 반사 준비')}
+    if(id==='crack'){const n=loseHP(P,2,false);log(`균열: HP -${n}`,'bad')}
+    if(id==='seek'){const i=S.deck.findIndex(x=>x.c===key[0]);if(i>=0&&S.hand.length<S.handMax){S.hand.push(S.deck.splice(i,1)[0]);log(`각인 탐색: ${COL[key[0]].n} 보석을 손패로`)}}
+  }
   for(const g of gems){
-    if(RARE.has(g.c)){g.dur--;if(g.dur<=0){S.ex.push(g);log(`${COL[g.c].n} 보석이 손상되었다`,'bad');continue}}
+    if(RARE.has(g.c)){g.dur-=g.ins==='erode'?2:1;if(g.dur<=0){g.dur=0;S.ex.push(g);log(`${COL[g.c].n} 보석이 손상되었다`,'bad');continue}}
+    if(g.ins==='cycle'){S.deck.push(g);log('각인 순환: 덱 맨 위로');continue}
     S.discard.push(g);
   }
-  if(tier===3){let d=def.special?2:1;if(has('crown'))d=Math.max(1,d-1);addSt(P,'overload',d,0,true);log(`마력 회로 과부하 (${d}턴)`,'bad');if(has('crown')&&up())log(`군주의 왕관: 드로우 ${draw(1)}개`)}
+  if(loopUse){const ln=loseHP(P,up()?2:4,false);log(`무한 회로: HP -${ln}`,'bad')}
+  if(tier===3&&S.ovImm){S.ovImm=0;log('불안정한 마력 회로: 이번 과부하를 무시','h')}
+  else if(tier===3){let d=def.special?2:1;if(has('crown'))d=Math.max(1,d-1);addSt(P,'overload',d,0,true);log(`마력 회로 과부하 (${d}턴)`,'bad');if(has('crown')&&up())log(`군주의 왕관: 드로우 ${draw(1)}개`)}
   if(has('accum'))S.accum[key[0]]+=up()?2:1;
   gems.forEach(g=>S.colors.add(g.c));
   if(has('prism')&&!S.prism&&S.colors.size>=(up()?5:6)){S.prism=true;log('프리즘 코어 발동: 이번 전투 동안 조합 주 효과 2배','h')}
   S.lastColor=key[0];S.combos++;if(key[0]==='B')S.usedBlue=true;S.stats.t[tier]++;
   S.actions--;
+  kitCheck();
   fixTarget();checkEnd();
 }
 
@@ -720,14 +876,14 @@ function chooseIntent(e){
   const A=d.acts;
   if(d.ai==='knight'){
     if(!e.flags.resolve&&e.hp<=e.max*.3)return A.resolve;
-    if(P.st.vuln)return A.slash;
-    if(S.lastBlockGained>=10)return A.brk;
-    return [A.slash,A.shield,A.brk][e.pi++%3];
+    if(P.st.vuln&&e.last!=='slash')return A.slash;
+    if(S.lastBlockGained>=15&&e.last!=='brk')return A.brk;
+    return [A.rush,A.slash,A.guard,A.brk][e.pi++%4];
   }
   if(d.ai==='devourer'){
-    if(e.hp<=e.max*.3&&(e.flags.digest||0)<2){e.flags.digest=(e.flags.digest||0)+1;return A.digest}
-    if(S.hand.length>=6&&e.last!=='swallow')return A.swallow;
-    return A.bite;
+    if(e.hp<=e.max*.3&&(e.flags.digest||0)<2&&e.last!=='digest'){e.flags.digest=(e.flags.digest||0)+1;return A.digest}
+    if(S.hand.length>=6&&e.last!=='gulp')return A.gulp;
+    return e.last==='bite'?A.shell:A.bite;
   }
   if(d.ai==='boss'){
     if(!e.flags.p2&&e.hp<=50){e.flags.p2=1;log('군주의 몸에서 검은 균열이 번진다. (2페이즈)','h')}
@@ -787,6 +943,8 @@ function descOp(op){
   }
 }
 const descCombo=k=>getCombo(k).e.map(descOp).join(' · ');
+const gemTitle=g=>`${COL[g.c].n}${g.lvl?` · 연마 ${g.lvl}단계`:''}${g.ins?` · 각인 ${INSN[g.ins].n}: ${INSN[g.ins].d}`:''}${RARE.has(g.c)?` · 내구도 ${g.dur}/${g.max||3}`:''}`;
+const gemBadges=g=>`${g.lvl?`<span class="lvl">+${g.lvl}</span>`:''}${g.ins?`<span class="ins ${g.ins==='crack'?'bad':''}">${INSN[g.ins].n}</span>`:''}${RARE.has(g.c)?`<span class="dur">${g.dur}/${g.max||3}</span>`:''}`;
 const gemH=(c,extra='')=>`<span class="gem sm ${c}" aria-hidden="true"><span class="face"></span><span class="t">${COL[c].k}</span>${extra}</span>`;
 function chips(u){
   const out=[];
@@ -801,16 +959,18 @@ function chips(u){
 function intentH(e){
   const a=e.intent;if(!a)return '';
   const boss=e.def.tier==='보스';
-  let ic,iv='';
-  if(a.dmg){ic='⚔';const d=Math.max(0,Math.round(a.dmg*S.atkMul)+stk(e,'str')*2-stk(e,'weak')*2+e.pend.first);iv=a.hits?`${d}×${a.hits}`:`${d}`}
-  else if(a.swallow){ic='💎'}
-  else if(a.icon==='buff'||a.heal||a.allyBlock||a.icon==='sup'){ic='✚';iv=a.heal?`+${a.heal}`:a.allyBlock?`🛡${a.allyBlock}`:''}
-  else if(a.block){ic='🛡';iv=`${a.block}`}
-  else if(a.pst){ic='☠'}
-  if(boss)iv='?';
-  if(e.st.seal){ic='⛓';iv='';}
+  const parts=[];
+  if(a.dmg){const d=Math.max(0,Math.round(a.dmg*S.atkMul)+stk(e,'str')*2-stk(e,'weak')*2+e.pend.first);parts.push(['⚔',a.hits?`${d}×${a.hits}`:`${d}`])}
+  if(a.block)parts.push(['🛡',`${a.block}`]);
+  if(a.allyBlock)parts.push(['✚',`🛡${a.allyBlock}`]);
+  if(a.heal)parts.push(['✚',`+${a.heal}`]);
+  if(a.sst)parts.push(['✚','']);
+  if(a.counter)parts.push(['↩',`${a.counter}`]);
+  if(a.pst)parts.push(['☠','']);
+  if(a.swallow)parts.push(['💎','']);
+  const icons=e.st.seal?'<span class="ic">⛓</span>':parts.map(([i,v])=>`<span class="ic">${i}</span>${v&&!boss?`<span class="iv">${v}</span>`:boss&&v?'<span class="iv">?</span>':''}`).join('');
   const name=boss?'':` <span style="color:var(--fg);font-style:normal">${a.name}</span>`;
-  return `<div class="intent"><span class="ic">${ic}</span><span class="iv">${iv}</span><span class="il">${e.st.seal?'봉인되어 다음 행동을 못 한다.':a.line}${e.st.seal?'':name}</span></div>`;
+  return `<div class="intent"><span class="ii">${icons}</span><span class="il">${e.st.seal?'봉인되어 다음 행동을 못 한다.':a.line}${e.st.seal?'':name}</span></div>`;
 }
 
 function render(){
@@ -845,6 +1005,7 @@ function render(){
     if(has('accum')&&S.accum[k[0]])notes.push(`결정 축적기 +${S.accum[k[0]]}`);
     if(S.prism)notes.push('프리즘 코어: 주 효과 2배');
     if(has('heart')&&k[0]==='R')notes.push('불타는 심장: 방어 무시');
+    gemMods({...d,e:cloneOps(d.e)},S.sel).notes.forEach(n=>notes.push(n));
     if(k.length===3)notes.push(`사용 후 과부하 ${has('crown')?1:(d.special?2:1)}턴`);
     prev=hidden?`<div><span class="pn">???</span><span class="pt">특수 조합</span></div><div class="pd">아직 발견하지 못한 조합입니다. 사용하면 이름과 효과가 공개됩니다.</div>`
       :`<div><span class="pn">${d.n}</span><span class="pt">${TIER[k.length]} 조합${d.special?' · 특수':''}</span></div><div class="pd">${descCombo(k)}</div>${notes.length?`<div class="pnote">${notes.join(' · ')}</div>`:''}`;
@@ -867,7 +1028,7 @@ function render(){
     ${S.art.size?`<div class="chips">${[...S.art].map(id=>{const a=ART.find(x=>x.id===id);let extra='';
       if(id==='accum')extra=` 빨${S.accum.R}·파${S.accum.B}·초${S.accum.G}`;
       if(id==='prism')extra=S.prism?' 발동':` ${S.colors.size}/${up()?5:6}색`;
-      return `<span class="chip art" title="${a.d}${S.artUp?' / 강화: '+a.u:''}">${a.n}${S.artUp?'+':''}${extra}</span>`}).join('')}</div>`:''}
+      return `<span class="chip art" title="${a.d}${S.artUp?' / 강화: '+a.u:''}">${artN(a)}${S.artUp?'+':''}${extra}</span>`}).join('')}</div>`:''}
     <div class="bar me"><i style="width:${P.hp/P.max*100}%"></i></div>
     <div class="hpline"><span class="num">HP ${P.hp} / ${P.max}</span><span class="num">덱 ${S.deck.length} · 버림 ${S.discard.length} · 제외 ${S.ex.length}</span></div>
     <div class="chips">${chips(P)}${pend.map(p=>`<span class="chip">${p}</span>`).join('')}</div>
@@ -881,9 +1042,9 @@ function render(){
       </div>
     </div>
     <div>
-      <div class="label">손패 ${S.hand.length} / 8</div>
+      <div class="label">손패 ${S.hand.length} / ${S.handMax}</div>
       <div class="hand">${S.hand.map(g=>{const o=S.sel.indexOf(g);
-        return `<button class="gem ${g.c} ${o>=0?'on':''}" data-g="${g.id}" aria-label="${COL[g.c].n}${o>=0?' 선택됨':''}"><span class="face"></span><span class="t">${COL[g.c].k}</span>${o>=0?`<span class="ord">${o+1}</span>`:''}${RARE.has(g.c)?`<span class="dur">${g.dur}/3</span>`:''}</button>`}).join('')||'<span class="hint">손패가 비었습니다.</span>'}</div>
+        return `<button class="gem ${g.c} ${o>=0?'on':''}" data-g="${g.id}" aria-label="${COL[g.c].n}${o>=0?' 선택됨':''}" title="${gemTitle(g)}"><span class="face"></span><span class="t">${COL[g.c].k}</span>${o>=0?`<span class="ord">${o+1}</span>`:''}${gemBadges(g)}</button>`}).join('')||'<span class="hint">손패가 비었습니다.</span>'}</div>
     </div>`;
   // 조합표
   const cnt={};S.hand.forEach(g=>cnt[g.c]=(cnt[g.c]||0)+1);
@@ -906,9 +1067,12 @@ function render(){
   $('#clist').innerHTML=html;
   // 로그
   $('#log').innerHTML=S.log.slice(-90).reverse().map(l=>`<div class="${l.c||''}">${l.t}</div>`).join('');
+  // 런 상태
+  $('#runbar').innerHTML=R?`<span class="rlabel">런 진행 중</span><span>구간 <b class="num">${R.pos?R.pos.s+1:0} / ${SEC}</b></span><span>HP <b class="num">${S&&S.isRun&&!S.over?P.hp:R.hp} / ${R.max}</b></span><span>${S&&S.isRun&&!S.over?'':''}골드 <b class="num">${R.gold}</b></span><span>AP <b class="num">${R.ap}</b></span><span>덱 <b class="num">${R.deck.length}</b></span><button class="btn" id="rdeck">덱 보기</button><button class="btn" id="rquit">런 포기</button>`:'';
   // 결과
   const ov=$('#over');
-  if(S.over){
+  if(S.over&&S.isRun){ov.hidden=true;if(!S.handled){S.handled=1;setTimeout(()=>runBattleEnd(),350)}}
+  else if(S.over){
     ov.hidden=false;
     ov.innerHTML=`<div class="card"><h2>${S.over==='win'?'승리':'패배'}</h2>
       <table>
@@ -922,15 +1086,275 @@ function render(){
   }else ov.hidden=true;
 }
 
+// 런 모드
+let R=null;
+const SCRCB={};
+const RUN_POOLS={
+ early:[{name:'보석 슬라임',e:['slime']},{name:'광산 도적',e:['bandit']},{name:'봉인 수습생',e:['sealer']}],
+ mid:[{name:'결정 골렘 + 수호 정령',e:['golem','spirit']},{name:'봉인 수습생 + 독 벌레',e:['sealer','bug']},{name:'광산 도적 + 보석 쥐',e:['bandit','rat']}],
+ late:[{name:'봉인 수습생 + 독 벌레 + 보석 쥐',e:['sealer','bug','rat']},{name:'결정 골렘 + 보석 쥐',e:['golem','rat']},{name:'광산 도적 + 수호 정령',e:['bandit','spirit']}],
+ elite:[{name:'정예 · 균열 기사',e:['knight']},{name:'정예 · 보석 포식자',e:['devourer']}],
+ boss:[{name:'보스 · 원석의 군주',e:['boss']}]
+};
+const NODE={battle:{n:'전투',ic:'⚔'},elite:{n:'정예',ic:'☠'},rest:{n:'휴식',ic:'⛺'},boss:{n:'보스',ic:'♛'},shop:{n:'상점',ic:'⚖'},event:{n:'이벤트',ic:'?'}};
+const pick=a=>a[Math.floor(RNG()*a.length)];
+function newGem(c,lvl,ins){return{id:++R.uid,c,dur:RARE.has(c)?3:0,max:3,lvl:lvl||0,ins:ins||null}}
+function startRun(){
+  R={uid:1000,hp:60,max:60,ap:3,gold:0,deck:[],arts:new Set(),artUp:false,map:null,pos:null,cur:null,usedElite:[],usedEv:[],removed:0,prep:0,ovImm:0,stats:{battles:0,taken:0}};
+  for(let i=0;i<7;i++)R.deck.push(newGem('R'));for(let i=0;i<7;i++)R.deck.push(newGem('B'));for(let i=0;i<6;i++)R.deck.push(newGem('G'));
+  R.map=genMap();
+  document.body.classList.add('inrun');showMap();
+}
+function genRewardGem(t){
+  const c=RNG()<.15?pick(['Y','K','W']):pick(['R','B','G']);
+  const strong=t==='elite';
+  return newGem(c,strong||RNG()<.2?1:0,strong||RNG()<.3?pick(INS[c])[0]:null);
+}
+function gainArt(tier){
+  const c=ART.filter(a=>a.g===tier&&!R.arts.has(a.id));if(!c.length)return null;
+  const a=pick(c);R.arts.add(a.id);
+  if(a.id==='giant'){const n=R.artUp?30:20;R.max+=n;R.hp+=n}
+  return a;
+}
+function enterNode(n){
+  R.cur=n;n.seen=1;R.pos=n;
+  if(n.t==='rest')return showRest();
+  if(n.t==='shop')return showShop(n);
+  if(n.t==='event')return showEvent(n);
+  let pool=n.t==='battle'?RUN_POOLS[n.p]:RUN_POOLS[n.t];
+  if(n.t==='elite'){const left=pool.filter(x=>!R.usedElite.includes(x.name));pool=left.length?left:pool}
+  const enc=pick(pool);if(n.t==='elite')R.usedElite.push(enc.name);
+  newBattle(0,R.ap,false,[1,1],[...R.arts],R.artUp,R,enc);
+  hideScr();render();
+}
+function runBattleEnd(){
+  R.hp=P.hp;R.stats.battles++;R.stats.taken+=S.stats.taken;
+  if(S.over==='lose')return showRunEnd(false);
+  showReward(R.cur.t);
+}
+function advance(){R.cur.done=1;if(R.cur.t==='boss')return showRunEnd(true);showMap()}
+
+// 화면
+function showScr(title,body){
+  $('#scr').hidden=false;
+  $('#scr').innerHTML=`<div class="rbox"><div class="rhead"><h2>${title}</h2></div>${body}</div>`;
+  $('#scr').scrollTop=0;render();
+}
+function hideScr(){$('#scr').hidden=true}
+function cb(fn){const k='c'+Math.random().toString(36).slice(2,9);SCRCB[k]=fn;return k}
+function runStat(){return `<div class="rstat"><span>구간 <b class="num">${R.pos?R.pos.s+1:0} / ${SEC}</b></span><span>HP <b class="num">${R.hp} / ${R.max}</b></span><span>골드 <b class="num">${R.gold}</b></span><span>AP <b class="num">${R.ap}</b></span><span>덱 <b class="num">${R.deck.length}</b></span><span>아티팩트 <b class="num">${R.arts.size}</b></span></div>`}
+function gemCard(g){
+  const lines=[COL[g.c].n+(RARE.has(g.c)?' (희소)':'')];
+  if(g.lvl)lines.push(`연마 ${g.lvl}단계`);
+  if(g.ins)lines.push(`각인 ${INSN[g.ins].n} : ${INSN[g.ins].d}`);
+  if(RARE.has(g.c))lines.push(`내구도 ${g.dur}/${g.max}`);
+  return `<span class="gem ${g.c}" aria-hidden="true"><span class="face"></span><span class="t">${COL[g.c].k}</span>${gemBadges(g)}</span><span class="cl">${lines.map((l,i)=>i?`<span>${l}</span>`:`<b>${l}</b>`).join('')}</span>`;
+}
+const SEC=11;
+const EVENTS={
+ circuit:{n:'불안정한 마력 회로',risk:'보통',rw:'과부하 대비, 보석',text:'벽에 박힌 마력 회로가 불규칙하게 깜빡인다. 손을 대면 무언가 일어날 것 같다.'},
+ spring:{n:'정화의 샘',risk:'낮음',rw:'회복, 수리',text:'맑은 물이 솟는 작은 샘이 있다. 물에 닿은 보석이 은은하게 빛난다.'},
+ altar:{n:'색채의 제단',risk:'낮음',rw:'연마, 보석 제거',text:'여섯 색의 홈이 파인 제단이 있다. 보석 하나를 올려놓을 수 있을 것 같다.'},
+ cart:{n:'버려진 광차',risk:'보통',rw:'골드, 보석',text:'무너진 갱도 앞에 광차 하나가 엎어져 있다. 안쪽에서 무언가 반짝인다.'},
+ camp:{n:'광부의 야영지',risk:'낮음',rw:'회복, 골드',text:'꺼져 가는 모닥불 옆에 늙은 광부가 앉아 있다.'},
+};
+function genMap(){
+  const secs=[];
+  for(let s=0;s<SEC-1;s++){const w=2+Math.floor(RNG()*3);secs.push(Array.from({length:w},(_,i)=>({s,i,t:null,next:[],prev:[]})))}
+  secs.push([{s:SEC-1,i:0,t:'boss',next:[],prev:[]}]);
+  for(let s=0;s<SEC-1;s++){
+    const A=secs[s],B=secs[s+1];
+    A.forEach((n,i)=>{const pos=B.length===1?0:Math.round(i*(B.length-1)/Math.max(1,A.length-1));const tg=new Set([pos]);
+      if(B.length>1&&RNG()<.45){const alt=pos+(i===0?1:i===A.length-1?-1:(RNG()<.5?-1:1));if(alt>=0&&alt<B.length)tg.add(alt)}
+      tg.forEach(j=>{n.next.push(j);B[j].prev.push(i)})});
+    B.forEach((m,j)=>{if(!m.prev.length){const i=A.length===1?0:Math.round(j*(A.length-1)/Math.max(1,B.length-1));A[i].next.push(j);m.prev.push(i)}});
+  }
+  const roll=s=>{const r=RNG();
+    if(s===0)return r<.75?'battle':'event';
+    if(s===SEC-2)return r<.6?'rest':'shop';
+    if(s<=2)return r<.6?'battle':r<.9?'event':'shop';
+    if(s<=4)return r<.5?'battle':r<.75?'event':r<.85?'shop':'rest';
+    return r<.4?'battle':r<.6?'elite':r<.8?'event':r<.88?'shop':'rest';};
+  for(let s=0;s<SEC-1;s++)secs[s].forEach(n=>n.t=roll(s));
+  if(![2,3,4].some(s=>secs[s].some(n=>n.t==='shop')))pick(secs[3]).t='shop';
+  for(let k=0;k<2;k++){const s=5+Math.floor(RNG()*4);if(!secs[s].some(n=>n.t==='elite'))pick(secs[s]).t='elite'}
+  for(let s=0;s<SEC-2;s++)secs[s].forEach(n=>{if(n.t==='elite')n.next.forEach(j=>{const m=secs[s+1][j];if(m.t==='battle'||m.t==='elite')m.t=pick(['rest','event','shop'])})});
+  for(let s=0;s<SEC-1;s++)secs[s].forEach(n=>{
+    const pst=s?Math.max(0,...n.prev.map(i=>secs[s-1][i].streak||0)):0;
+    if(n.t==='battle'&&pst>=2)n.t='event';
+    n.streak=n.t==='battle'?pst+1:0;
+    if(n.t==='battle')n.p=s<=2?'early':s<=5?'mid':'late';
+  });
+  const evs=Object.keys(EVENTS);
+  for(let s=0;s<SEC-1;s++)secs[s].forEach(n=>{if(n.t==='event')n.ev=pick(evs)});
+  return secs;
+}
+function nodeInfo(n){
+  const lv={early:'낮음',mid:'보통',late:'높음'};
+  if(n.t==='battle')return{risk:lv[n.p],rw:'골드 15~20, 보석 3개 중 1개',heal:'없음'};
+  if(n.t==='elite')return{risk:'매우 높음',rw:'희귀 아티팩트, 세공된 보석, 골드 40',heal:'없음'};
+  if(n.t==='rest')return{risk:'없음',rw:'회복, 연마, 제거 중 하나',heal:'있음'};
+  if(n.t==='shop')return{risk:'없음',rw:'골드로 보석·아티팩트·연마·회복 구매',heal:'있음 (구매)'};
+  if(n.t==='event'){const e=EVENTS[n.ev];return{risk:e.risk,rw:e.rw,heal:/회복/.test(e.rw)?'있음':'알 수 없음'}}
+  return{risk:'매우 높음',rw:'보스 아티팩트',heal:'없음'};
+}
+const RISKC={'없음':'safe','낮음':'safe','보통':'mid','높음':'hard','매우 높음':'hard'};
+function available(){if(!R.pos)return R.map[0];return R.pos.next.map(j=>R.map[R.pos.s+1][j])}
+function showMap(sel){
+  const av=available(),rowH=64,H=SEC*rowH;
+  const X=n=>(n.i+.5)/R.map[n.s].length*100,Y=n=>n.s*rowH+rowH/2;
+  let lines='';
+  R.map.forEach(sec=>sec.forEach(n=>n.next.forEach(j=>{const m=R.map[n.s+1][j];const walked=n.done&&m.seen;lines+=`<line x1="${X(n)}" y1="${Y(n)}" x2="${X(m)}" y2="${Y(m)}" class="${walked?'walk':''}" vector-effect="non-scaling-stroke"/>`})));
+  const nodes=R.map.map(sec=>sec.map(n=>{const a=av.includes(n);const inf=nodeInfo(n);
+    return `<button class="mnode ${n.t} ${RISKC[inf.risk]} ${a?'av':''} ${n.done?'done':''} ${R.pos===n?'cur':''} ${sel===n?'sel':''}" style="left:${X(n)}%;top:${Y(n)}px" ${a?`data-cb="${cb(()=>showMap(n))}"`:'disabled'} title="${NODE[n.t].n}${n.t==='event'?' · '+EVENTS[n.ev].n:''}">${NODE[n.t].ic}</button>`}).join('')).join('');
+  let panel='<div class="hint">빛나는 장소 중 하나를 눌러 다음 목적지를 고르세요. 한 번 지나간 길은 되돌아갈 수 없습니다.</div>';
+  if(sel){const inf=nodeInfo(sel);
+    panel=`<div class="minfo"><div><b>${NODE[sel.t].n}${sel.t==='battle'?` (${{early:'초반',mid:'중반',late:'후반'}[sel.p]})`:''}${sel.t==='event'?' · '+EVENTS[sel.ev].n:''}</b></div>
+      <div class="hint">위험도 ${inf.risk} · 보상 ${inf.rw} · 회복 ${inf.heal}</div>
+      <div class="actions" style="margin-top:6px"><button class="btn primary" data-cb="${cb(()=>enterNode(sel))}">이 장소로 이동</button></div></div>`}
+  showScr('1스테이지 지도',`${runStat()}${panel}
+    <div class="mlegend"><span>⚔ 전투</span><span>☠ 정예</span><span>? 이벤트</span><span>⚖ 상점</span><span>⛺ 휴식</span><span>♛ 보스</span><span class="lg safe">안전</span><span class="lg mid">보통</span><span class="lg hard">위험</span></div>
+    <div class="map" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none">${lines}</svg>${nodes}</div>
+    <div class="actions"><button class="btn" data-cb="${cb(showDeck)}">덱 보기</button><button class="btn" data-cb="${cb(quitRun)}">런 포기</button></div>`);
+}
+function showReward(t){
+  if(t==='boss')return showBossReward();
+  const gold=t==='elite'?40:15+Math.floor(RNG()*6);R.gold+=gold;
+  const got=[`골드 +${gold}`];
+  let art=null;
+  if(t==='elite')art=gainArt('희귀');else if(RNG()<.1)art=gainArt('일반');
+  if(art)got.push(`아티팩트 <b>${artN(art)}</b> : ${art.d}`);
+  const gems=[genRewardGem(t),genRewardGem(t),genRewardGem(t)];
+  const removeOffer=RNG()<(t==='elite'?.7:.15);
+  const after=()=>removeOffer?showGemPick('remove',true,advance):advance();
+  let cards=gems.map(g=>`<button class="choice" data-cb="${cb(()=>{R.deck.push(g);after()})}">${gemCard(g)}</button>`).join('');
+  if(t==='elite')cards+=`<button class="choice" data-cb="${cb(()=>{R.ap++;after()})}"><span class="big">AP +1</span><span class="cl"><b>마력 적응력 상승</b><span>보석 대신 AP를 1 올립니다</span></span></button>`;
+  showScr(t==='elite'?'정예 처치':'승리',`${runStat()}<div class="got">${got.map(x=>`<div>${x}</div>`).join('')}</div>
+    <div class="label">보상 보석 하나를 고르세요</div><div class="choices">${cards}</div>
+    ${removeOffer?'<div class="hint">고른 뒤에 덱에서 보석 하나를 제거할 수 있습니다.</div>':''}
+    <div class="actions"><button class="btn" data-cb="${cb(()=>{R.gold+=10;after()})}">받지 않기 (골드 +10)</button></div>`);
+}
+function showBossReward(){
+  R.gold+=80;
+  const c=ART.filter(a=>a.g==='보스'&&!R.arts.has(a.id)).sort(()=>RNG()-.5).slice(0,3);
+  const cards=c.map(a=>`<button class="choice" data-cb="${cb(()=>{R.arts.add(a.id);if(a.id==='giant'){R.max+=20;R.hp+=20}showRunEnd(true)})}"><span class="big">${AIC[a.id]}</span><span class="cl"><b>${a.n}</b><span>${a.d}</span></span></button>`).join('')
+    +`<button class="choice" data-cb="${cb(()=>{R.ap++;showRunEnd(true)})}"><span class="big">AP +1</span><span class="cl"><b>마력 적응력 상승</b><span>보스 아티팩트 대신 AP +1</span></span></button>`;
+  showScr('원석의 군주 처치',`${runStat()}<div class="got"><div>골드 +80</div></div><div class="label">보스 보상을 고르세요</div><div class="choices">${cards}</div>`);
+}
+function showRest(){
+  const heal30=Math.floor(R.max*.3);
+  const rare=R.deck.filter(g=>RARE.has(g.c)&&g.dur<g.max);
+  const cracked=R.deck.filter(g=>g.ins==='crack');
+  const opt=(title,desc,fn,dis)=>`<button class="choice" ${dis?'disabled':''} data-cb="${cb(fn)}"><span class="cl"><b>${title}</b><span>${desc}</span></span></button>`;
+  showScr('휴식',`${runStat()}<div class="label">하나만 고를 수 있습니다</div><div class="choices">
+    ${opt('체력 회복',`HP ${heal30} 회복`,()=>{R.hp=Math.min(R.max,R.hp+heal30);advance()})}
+    ${opt('보석 연마','보석 하나의 연마 단계 +1 (희소 보석은 최대 내구도 +1)',()=>showGemPick('polish',true,advance,showRest))}
+    ${opt('보석 제거','덱에서 보석 하나 제거',()=>showGemPick('remove',true,advance,showRest))}
+    ${opt('내구도 수리',rare.length?`희소 보석 ${rare.length}개의 내구도를 모두 회복`:'수리할 희소 보석이 없음',()=>{rare.forEach(g=>g.dur=g.max);advance()},!rare.length)}
+    ${opt('균열 제거',cracked.length?'균열이 생긴 보석 하나를 고침':'균열이 생긴 보석이 없음',()=>showGemPick('crack',true,advance,showRest),!cracked.length)}
+    ${opt('전투 준비','다음 전투 첫 턴에 방어 10',()=>{R.prep=1;advance()})}
+  </div>`);
+}
+function pickGem(title,filter,apply,back){
+  const list=R.deck.filter(filter).sort((a,b)=>'RBGYKW'.indexOf(a.c)-'RBGYKW'.indexOf(b.c)||b.lvl-a.lvl);
+  const cards=list.map(g=>`<button class="choice sm" data-cb="${cb(()=>apply(g))}">${gemCard(g)}</button>`).join('');
+  showScr(title,`${runStat()}<div class="choices">${cards||'<div class="hint">고를 수 있는 보석이 없습니다.</div>'}</div><div class="actions"><button class="btn" data-cb="${cb(back)}">돌아가기</button></div>`);
+}
+function showGemPick(mode,optional,done,back){
+  const ok={remove:g=>true,polish:g=>g.lvl<3,crack:g=>g.ins==='crack'}[mode];
+  const title={remove:'제거할 보석',polish:'연마할 보석',crack:'고칠 보석'}[mode];
+  const list=R.deck.filter(ok).sort((a,b)=>'RBGYKW'.indexOf(a.c)-'RBGYKW'.indexOf(b.c));
+  const cards=list.map(g=>`<button class="choice sm" data-cb="${cb(()=>{
+    if(mode==='remove')R.deck.splice(R.deck.indexOf(g),1);
+    if(mode==='polish'){g.lvl++;if(RARE.has(g.c)){g.max++;g.dur=g.max}}
+    if(mode==='crack')g.ins=null;
+    done()})}">${gemCard(g)}</button>`).join('');
+  showScr(title,`${runStat()}<div class="choices">${cards||'<div class="hint">고를 수 있는 보석이 없습니다.</div>'}</div>
+    <div class="actions">${back?`<button class="btn" data-cb="${cb(back)}">돌아가기</button>`:''}${optional&&!back?`<button class="btn" data-cb="${cb(done)}">건너뛰기</button>`:''}</div>`);
+}
+function showDeck(){
+  const list=[...R.deck].sort((a,b)=>'RBGYKW'.indexOf(a.c)-'RBGYKW'.indexOf(b.c)||b.lvl-a.lvl);
+  const cnt={};list.forEach(g=>cnt[g.c]=(cnt[g.c]||0)+1);
+  const arts=[...R.arts].map(id=>ART.find(a=>a.id===id)).map(a=>`<div><b>${artN(a)}</b> <span class="hint">${a.d}</span></div>`).join('')||'<div class="hint">없음</div>';
+  const ov=$('#deckov');ov.hidden=false;ov.scrollTop=0;
+  ov.innerHTML=`<div class="rbox"><div class="rhead"><h2>덱과 아티팩트</h2><button class="btn primary" id="deckclose">닫기</button></div>${runStat()}
+    <div class="hint">${Object.entries(cnt).map(([c,n])=>`${COL[c].n} ${n}`).join(' · ')}</div>
+    <div class="choices">${list.map(g=>`<div class="choice sm">${gemCard(g)}</div>`).join('')}</div>
+    <div class="label" style="margin-top:12px">아티팩트</div><div class="got">${arts}</div></div>`;
+}
+function showRunEnd(win){
+  const done=R.pos?R.pos.s+(win?1:0):0;
+  showScr(win?'1스테이지 클리어':'런 실패',`${runStat()}<div class="got">
+    <div>진행 : ${Math.min(done,SEC)} / ${SEC} 구간</div>
+    <div>치른 전투 : ${R.stats.battles}번, 받은 피해 합계 ${R.stats.taken}</div>
+    <div>아티팩트 : ${[...R.arts].map(id=>artN(ART.find(a=>a.id===id))).join(', ')||'없음'}</div></div>
+    <div class="actions"><button class="btn primary" data-cb="${cb(startRun)}">새 런 시작</button><button class="btn" data-cb="${cb(()=>{endRun()})}">단일 전투로 돌아가기</button></div>`);
+}
+function quitRun(){endRun()}
+function endRun(){R=null;$('#deckov').hidden=true;document.body.classList.remove('inrun');hideScr();startFromUI()}
+function gemPrice(g){return (RARE.has(g.c)?70:30)+g.lvl*20+(g.ins?25:0)}
+function sellPrice(g){return (RARE.has(g.c)?30:10)+g.lvl*10+(g.ins?20:0)}
+const POLISH=[40,60,90];
+function showShop(n,msg){
+  if(!n.stock){n.stock={gems:[0,1,2].map(()=>{const g=genRewardGem('battle');return{g,price:gemPrice(g),sold:0}}),
+    arts:['일반','희귀'].map(t=>{const c=ART.filter(a=>a.g===t&&!R.arts.has(a.id));return c.length?{a:pick(c),price:t==='일반'?80:130,sold:0}:null}).filter(Boolean),heal:2}}
+  const st=n.stock,back=()=>showShop(n);
+  const buy=(price,f)=>()=>{if(R.gold<price)return showShop(n,'골드가 부족합니다.');R.gold-=price;f();showShop(n,'구매했습니다.')};
+  const rc=50+25*R.removed;
+  const item=(label,desc,price,f,dis)=>`<button class="choice" ${dis||R.gold<price?'disabled':''} data-cb="${cb(buy(price,f))}"><span class="cl"><b>${label}</b><span>${desc}</span></span><span class="price">${price}G</span></button>`;
+  const gems=st.gems.map(x=>x.sold?'':`<button class="choice" ${R.gold<x.price?'disabled':''} data-cb="${cb(buy(x.price,()=>{x.sold=1;R.deck.push(x.g)}))}">${gemCard(x.g)}<span class="price">${x.price}G</span></button>`).join('');
+  const arts=st.arts.map(x=>x.sold?'':item(`${artN(x.a)} (${x.a.g})`,x.a.d,x.price,()=>{x.sold=1;R.arts.add(x.a.id);if(x.a.id==='giant'){R.max+=20;R.hp+=20}})).join('');
+  showScr('상점',`${runStat()}${msg?`<div class="got"><div>${msg}</div></div>`:''}
+    <div class="label">보석</div><div class="choices">${gems||'<div class="hint">다 팔렸습니다.</div>'}</div>
+    <div class="label">아티팩트</div><div class="choices">${arts||'<div class="hint">다 팔렸습니다.</div>'}</div>
+    <div class="label">서비스</div><div class="choices">
+      <button class="choice" data-cb="${cb(()=>pickGem('연마할 보석 (비용은 단계마다 다름)',g=>g.lvl<3,g=>{const c=POLISH[g.lvl];if(R.gold<c)return showShop(n,'골드가 부족합니다.');R.gold-=c;g.lvl++;if(RARE.has(g.c)){g.max++;g.dur=g.max}showShop(n,'연마했습니다.')},back))}"><span class="cl"><b>보석 연마</b><span>1단계 40 / 2단계 60 / 3단계 90골드</span></span></button>
+      ${item('보석 제거','덱에서 보석 하나 제거',rc,()=>{},false).replace(/data-cb="[^"]+"/,`data-cb="${cb(()=>{if(R.gold<rc)return showShop(n,'골드가 부족합니다.');pickGem('제거할 보석',g=>true,g=>{R.gold-=rc;R.removed++;R.deck.splice(R.deck.indexOf(g),1);showShop(n,'보석을 제거했습니다.')},back)})}"`)}
+      ${item('체력 회복',`HP 15 회복 (남은 횟수 ${st.heal})`,30,()=>{st.heal--;R.hp=Math.min(R.max,R.hp+15)},!st.heal||R.hp>=R.max)}
+      <button class="choice" data-cb="${cb(()=>pickGem('판매할 보석',g=>true,g=>{const p=sellPrice(g);R.gold+=p;R.deck.splice(R.deck.indexOf(g),1);showShop(n,`보석을 팔아 ${p}골드를 얻었습니다.`)},back))}"><span class="cl"><b>보석 판매</b><span>기본 10, 희소 30, 연마 단계당 +10, 각인 +20골드</span></span></button>
+    </div>
+    <div class="actions"><button class="btn primary" data-cb="${cb(advance)}">상점 나가기</button><button class="btn" data-cb="${cb(showDeck)}">덱 보기</button></div>`);
+}
+function evResult(n,text){showScr(EVENTS[n.ev].n,`${runStat()}<div class="got"><div>${text}</div></div><div class="actions"><button class="btn primary" data-cb="${cb(advance)}">계속</button></div>`)}
+function showEvent(n){
+  if(R.usedEv.includes(n.ev)){const left=Object.keys(EVENTS).filter(k=>!R.usedEv.includes(k));n.ev=left.length?pick(left):'cart'}
+  R.usedEv.push(n.ev);
+  const E=EVENTS[n.ev],back=()=>showEvent2(n);
+  showEvent2(n);
+}
+function showEvent2(n){
+  const E=EVENTS[n.ev],back=()=>showEvent2(n),res=t=>evResult(n,t);
+  const opt=(title,desc,fn,dis)=>`<button class="choice" ${dis?'disabled':''} data-cb="${cb(fn)}"><span class="cl"><b>${title}</b><span>${desc}</span></span></button>`;
+  const leave=opt('떠난다','아무것도 하지 않고 지나갑니다',()=>res('조용히 그 자리를 떠났다.'));
+  let ch='';
+  if(n.ev==='circuit')ch=opt('손을 대 본다 (HP 8)','다음 전투에서 마력 회로 과부하를 한 번 무시',()=>{R.hp-=8;R.ovImm=1;res('찌릿한 감각이 온몸을 훑고 지나갔다. 다음 전투의 첫 과부하를 한 번 무시합니다.')},R.hp<=8)
+    +opt('보석을 넣어 본다','보석 하나를 희생하고 무작위 보석을 얻음 (희소 보석이 나올 확률 높음)',()=>pickGem('회로에 넣을 보석',g=>true,g=>{R.deck.splice(R.deck.indexOf(g),1);const c=RNG()<.5?pick(['Y','K','W']):pick(['R','B','G']);const ng=newGem(c,RNG()<.3?1:0,null);R.deck.push(ng);res(`회로가 보석을 삼키고 ${COL[ng.c].n} 보석을 뱉어냈다.`)},back));
+  if(n.ev==='spring')ch=opt('하양 보석을 담근다','하양 보석 하나의 내구도 완전 회복, HP 10 회복',()=>pickGem('담글 하양 보석',g=>g.c==='W',g=>{g.dur=g.max;R.hp=Math.min(R.max,R.hp+10);res('보석이 맑게 빛나고 몸이 가벼워졌다.')},back),!R.deck.some(g=>g.c==='W'))
+    +opt('금화를 던진다 (골드 25)','HP 10 회복, 균열이 생긴 보석이 있으면 하나 고침',()=>{R.gold-=25;R.hp=Math.min(R.max,R.hp+10);const c=R.deck.find(g=>g.ins==='crack');if(c)c.ins=null;res(`샘이 금화를 받아들였다.${c?' 균열이 사라졌다.':''}`)},R.gold<25)
+    +opt('물을 마신다 (최대 HP -5)','모든 희소 보석 내구도 완전 회복, HP 15 회복',()=>{R.max-=5;R.hp=Math.min(R.max,R.hp+15);R.deck.forEach(g=>{if(RARE.has(g.c))g.dur=g.max});res('차가운 물이 몸을 정화했다.')});
+  if(n.ev==='altar')ch=opt('보석을 바친다','고른 보석을 희생하면 같은 색 보석 중 무작위 3개 연마 +1',()=>pickGem('바칠 보석',g=>true,g=>{R.deck.splice(R.deck.indexOf(g),1);const same=R.deck.filter(x=>x.c===g.c&&x.lvl<3).sort(()=>RNG()-.5).slice(0,3);same.forEach(x=>x.lvl++);res(`제단이 ${COL[g.c].n} 빛으로 물들었다. ${COL[g.c].n} 보석 ${same.length}개가 연마되었다.`)},back))
+    +opt('보석을 내려놓는다','보석 하나를 덱에서 제거 (무료)',()=>pickGem('내려놓을 보석',g=>true,g=>{R.deck.splice(R.deck.indexOf(g),1);res('보석을 제단에 두고 떠났다.')},back));
+  if(n.ev==='cart')ch=opt('광차를 뒤진다 (HP 6)','골드 20과 무작위 보석 1개',()=>{R.hp-=6;R.gold+=20;const g=genRewardGem('battle');R.deck.push(g);res(`손을 베였지만 골드 20과 ${COL[g.c].n} 보석을 찾았다.`)},R.hp<=6);
+  if(n.ev==='camp')ch=opt('쉬어 간다','HP 12 회복',()=>{R.hp=Math.min(R.max,R.hp+12);res('광부가 내준 차를 마시며 잠시 쉬었다.')})
+    +opt('광부에게 보석을 판다','보석 하나를 제거하고 골드 25',()=>pickGem('팔 보석',g=>true,g=>{R.deck.splice(R.deck.indexOf(g),1);R.gold+=25;res('광부가 보석을 이리저리 살피더니 골드 25를 건넸다.')},back));
+  showScr(E.n,`${runStat()}<p>${E.text}</p><div class="hint">위험도 ${E.risk} · 보상 성향 ${E.rw}</div><div class="choices" style="margin-top:10px">${ch}${leave}</div>`);
+}
+
 // 입력
 document.addEventListener('change',ev=>{if(ev.target.id==='reveal'&&S)render();if(ev.target.closest&&ev.target.closest('#artlist'))artLabel()});
 document.addEventListener('click',ev=>{
   const lk=ev.target.closest('.toc a');if(lk){ev.preventDefault();const tg=document.querySelector(lk.getAttribute('href'));if(tg)tg.scrollIntoView({behavior:'smooth',block:'start'});return}
   const t=ev.target.closest('button');if(!t)return;
+  if(t.id==='deckclose'){$('#deckov').hidden=true;return}
+  if(t.dataset.cb){const f=SCRCB[t.dataset.cb];if(f&&!t.disabled)f();return}
+  if(t.id==='runbtn'){startRun();return}
+  if(t.id==='rdeck'&&R){showDeck();return}
+  if(t.id==='rquit'&&R){endRun();return}
   if(t.id==='start'||t.id==='again'){startFromUI();return}
   if(t.id==='close'){$('#over').hidden=true;return}
   if(t.id==='artnone'){document.querySelectorAll('#artlist input').forEach(i=>i.checked=false);artLabel();return}
   if(t.id==='artrand'){const ok=[...document.querySelectorAll('#artlist input')];ok.forEach(i=>i.checked=false);shuffle(ok).slice(0,3).forEach(i=>i.checked=true);artLabel();return}
+  if(t.id==='artrand5'){const ok=[...document.querySelectorAll('#artlist input')];ok.forEach(i=>i.checked=false);shuffle(ok).slice(0,5).forEach(i=>i.checked=true);artLabel();return}
   if(t.id==='artgo'){$('#artbox').open=false;startFromUI();return}
   if(t.id==='rulesbtn'){$('#rules').hidden=false;$('#rules').scrollTop=0;return}
   if(t.id==='rclose'){$('#rules').hidden=true;try{localStorage.setItem('gem-rules-seen','1')}catch(e){}return}
@@ -945,24 +1369,26 @@ document.addEventListener('click',ev=>{
 });
 function pickedArts(){return [...document.querySelectorAll('#artlist input:checked')].map(i=>i.value)}
 function artLabel(){const n=pickedArts().length;$('#artcount').textContent=n?`${n}개 선택`:'없음'}
+function buildInsRules(){let h='<table><tr><th>색</th><th>각인</th><th>효과</th></tr>';for(const c in INS)for(const [id,n,d] of INS[c])h+=`<tr><td>${COL[c].n}</td><td>${n}</td><td>${d}</td></tr>`;h+=`<tr><td>-</td><td>균열</td><td>${INSN.crack.d} (휴식에서 제거)</td></tr></table>`;$('#insrules').innerHTML=h}
+function buildArtRules(){let h='';for(const g of ['일반','희귀','보스']){h+=`<table><tr><th>${g}</th><th>효과</th><th>강화 시</th></tr>`;for(const a of ART.filter(x=>x.g===g))h+=`<tr><td>${artN(a)}</td><td>${a.d}</td><td>${a.u}</td></tr>`;h+='</table>'}$('#artrules').innerHTML=h}
 function buildArtList(){
   let h='';
   for(const g of ['일반','희귀','보스']){
     h+=`<div class="agrp">${g}</div>`;
     for(const a of ART.filter(x=>x.g===g))
-      h+=`<label class="aitem "><input type="checkbox" value="${a.id}" ><div><b>${a.n}</b><span>${a.d}</span><span>강화 시 : ${a.u}</span></div></label>`;
+      h+=`<label class="aitem "><input type="checkbox" value="${a.id}" ><div><b>${artN(a)}</b><span>${a.d}</span><span>강화 시 : ${a.u}</span></div></label>`;
   }
   $('#artlist').innerHTML=h;
 }
 function startFromUI(){newBattle(+$('#enc').value,+$('#ap').value,$('#rare').checked,$('#diff').value.split(',').map(Number),pickedArts(),$('#artup').checked);render()}
 $('#enc').innerHTML=ENC.map((e,i)=>`<option value="${i}">${e.name}</option>`).join('');
 $('#ap').innerHTML=[3,4,5,6,8,10,12,16].map(a=>`<option value="${a}" ${a===4?'selected':''}>AP ${a}${a===4?' (1스테이지 기준)':''}</option>`).join('');
-buildArtList();
+buildArtList();buildArtRules();buildInsRules();
 if(window.matchMedia('(max-width:959px)').matches)$('#refbox').open=false;
 startFromUI();
 document.getElementById('notice').style.display='none';
 try{if(!localStorage.getItem('gem-rules-seen'))$('#rules').hidden=false}catch(e){$('#rules').hidden=false}
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape')$('#rules').hidden=true});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){$('#rules').hidden=true;$('#deckov').hidden=true}});
 
 })();
 </script>
