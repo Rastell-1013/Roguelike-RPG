@@ -132,6 +132,8 @@ details.panel summary::after{content:" ▾";color:var(--muted);font-size:13px}
 .aitem span{display:block;font-size:12.5px;color:var(--muted)}
 .aitem.off{opacity:.45;cursor:not-allowed}
 .chip.art{border-color:var(--lamp);color:var(--lamp)}
+.items{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.btn.item{padding:5px 10px;font-size:13px}
 .runbar{display:none}
 body.inrun .runbar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;background:var(--stone2);border:1px solid var(--lamp);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:13px}
 .runbar .rlabel{color:var(--lamp);font-family:var(--f-display);font-size:16px}
@@ -211,12 +213,13 @@ button.choice:hover{border-color:var(--lamp)}
   <div class="top">
     <div>
       <h1>보석 전투 프로토타입</h1>
-      <div class="sub">1스테이지 프로토타입 v0.8</div>
+      <div class="sub">1스테이지 프로토타입 v0.9</div>
     </div>
     <div class="setup">
       <select id="enc" aria-label="전투 선택"></select>
       <select id="ap" aria-label="AP"></select>
       <label class="chk"><input type="checkbox" id="rare"> 희소 보석 3개 추가</label>
+      <label class="chk"><input type="checkbox" id="items"> 무작위 아이템 3개</label>
       <label class="chk"><input type="checkbox" id="reveal"> 특수 조합 전부 보기</label>
       <select id="diff" aria-label="적 강도">
         <option value="1,1">적 강도: 기본</option>
@@ -263,7 +266,7 @@ button.choice:hover{border-color:var(--lamp)}
  <div class="rbox">
   <div class="rhead"><h2 id="rtitle">게임 방법</h2><button class="btn primary" id="rclose">전투하러 가기</button></div>
   <p>보석을 조합해서 스킬을 쓰는 턴제 전투입니다. 적을 모두 쓰러뜨리면 승리, 내 HP가 0이 되면 패배입니다.</p>
-  <div class="toc"><a href="#r10">런 모드</a><a href="#r1">턴 흐름</a><a href="#r2">조합 만들기</a><a href="#r3">특수 조합</a><a href="#r4">과부하·연속 조합</a><a href="#r5">방어와 피해</a><a href="#r6">적의 의도</a><a href="#r9">아티팩트</a><a href="#r7">기타 규칙</a><a href="#r8">용어 사전</a></div>
+  <div class="toc"><a href="#r10">런 모드</a><a href="#r1">턴 흐름</a><a href="#r2">조합 만들기</a><a href="#r3">특수 조합</a><a href="#r4">과부하·연속 조합</a><a href="#r5">방어와 피해</a><a href="#r6">적의 의도</a><a href="#r9">아티팩트</a><a href="#r11">아이템</a><a href="#r7">기타 규칙</a><a href="#r8">용어 사전</a></div>
 
   <h3 id="r10">런 모드</h3>
   <p>위쪽의 <b>런 시작</b>을 누르면 1스테이지를 처음부터 끝까지 진행합니다. HP, 덱, 아티팩트, 골드가 전투가 끝나도 그대로 이어지고, HP가 0이 되면 런이 끝납니다. <b>전투 시작</b>은 원하는 전투 하나만 골라서 연습하는 모드입니다.</p>
@@ -362,6 +365,16 @@ button.choice:hover{border-color:var(--lamp)}
   </table></div>
   <div class="rtab" id="artrules"></div>
   <p class="hint">주 효과는 첫 번째 보석이 정하는 효과입니다. 빨강이면 피해, 파랑이면 방어, 초록이면 재생이나 중독입니다.</p>
+
+  <h3 id="r11">아이템</h3>
+  <p>아이템은 한 번 쓰면 사라지는 소모품입니다. 플레이어 칸의 아이템 버튼을 눌러 사용합니다.</p>
+  <ul>
+   <li>최대 3개까지 가질 수 있습니다. 칸이 가득 찬 상태에서 새 아이템을 얻으면 하나를 버려야 합니다.</li>
+   <li>내 턴에 한 턴 1개까지 쓸 수 있고, 조합과 별개라 행동을 쓰지 않습니다.</li>
+   <li>회복 물약은 지도에서도 쓸 수 있습니다.</li>
+   <li>얻는 곳 : 일반 전투 25% 확률, 정예 확정, 상점, 광부의 야영지. 전투 시작 화면에서 <b>무작위 아이템 3개</b>를 켜면 단일 전투에서도 시험해 볼 수 있습니다.</li>
+  </ul>
+  <div class="rtab" id="itemrules"></div>
 
   <h3 id="r7">기타 규칙</h3>
   <ul>
@@ -543,6 +556,50 @@ function poisonE(e,dur,pot){
 function weakE(e,dur,n){if(e.hp<=0)return;if(has('feather'))dur+=up()?2:1;addSt(e,'weak',dur,n,false)}
 function kitCheck(){if(has('kit')&&!S.kitUsed&&P.hp>0&&P.hp<=P.max/2){S.kitUsed=1;const n=heal(P,up()?15:8);log(`응급 키트: HP +${n}`,'h')}}
 const up=()=>S.artUp;
+const ITEMS=[
+ {id:'potion',n:'회복 물약',g:'일반',p:30,d:'HP 12 회복 (지도에서도 사용 가능)'},
+ {id:'shield',n:'결정 방패',g:'일반',p:25,d:'방어 10'},
+ {id:'bomb',n:'폭발 원석',g:'일반',p:25,d:'대상에게 10 피해'},
+ {id:'frag',n:'파편 수류탄',g:'일반',p:30,d:'적 전체에게 5 피해'},
+ {id:'vial',n:'독 병',g:'일반',p:25,d:'대상 중독 3턴 (턴당 3)'},
+ {id:'herb',n:'해독초',g:'일반',p:20,d:'내 상태이상 전부 해제 (과부하 제외)'},
+ {id:'scroll',n:'탐색의 두루마리',g:'일반',p:25,d:'보석 2개 드로우'},
+ {id:'cool',n:'냉각제',g:'희귀',p:50,d:'마력 회로 과부하 지속시간 -1턴 (최소 1턴은 적용)'},
+ {id:'sand',n:'재배열의 모래',g:'희귀',p:40,d:'손패를 전부 버리고 같은 수만큼 새로 뽑기'},
+ {id:'amp',n:'마력 증폭제',g:'희귀',p:50,d:'이번 전투 동안 AP +2, 사용 시 HP 6 손실 (전투당 1번)'},
+];
+const ITM=id=>ITEMS.find(x=>x.id===id);
+const ITEM_MAX=3;
+function itemBlock(id){
+  if(S.over||S.phase!=='player')return '내 턴에만 쓸 수 있습니다.';
+  if(S.itemUsed)return '아이템은 한 턴에 1개만 쓸 수 있습니다.';
+  if(id==='cool'){const o=P.st.overload;if(!o)return '과부하 상태가 아닙니다.';if(o.fresh&&o.dur<=1)return '과부하는 최소 1턴 적용됩니다.'}
+  if(id==='amp'&&S.ampUsed)return '마력 증폭제는 전투당 1번만 쓸 수 있습니다.';
+  if(id==='amp'&&P.hp<=6)return 'HP가 부족합니다.';
+  if(id==='potion'&&P.hp>=P.max)return 'HP가 가득 찼습니다.';
+  if(id==='herb'&&!NEG.some(k=>P.st[k]))return '해제할 상태이상이 없습니다.';
+  if(id==='sand'&&!S.hand.length)return '손패가 없습니다.';
+  return null;
+}
+function useItem(i){
+  const id=S.items[i];if(!id||itemBlock(id))return;
+  const target=living()[S.target]||living()[0];
+  S.items.splice(i,1);S.itemUsed=1;S.stats.items=(S.stats.items||0)+1;
+  log(`[아이템] ${ITM(id)?ITM(id).n:id}`,'h');
+  switch(id){
+    case 'potion':log(`회복 +${heal(P,12)}`);break;
+    case 'shield':P.block+=10;log('방어 +10');break;
+    case 'bomb':hit(P,target,10,false);break;
+    case 'frag':living().forEach(e=>hit(P,e,5,false));break;
+    case 'vial':poisonE(target,3,3);log(`${target.name}: 중독 3턴 (턴당 3)`);break;
+    case 'herb':{let c=0;for(const k of NEG)if(P.st[k]){delete P.st[k];c++}log(`상태이상 ${c}개 해제`);break}
+    case 'scroll':log(`드로우 ${draw(2)}개`);break;
+    case 'cool':{const o=P.st.overload;o.dur=o.fresh?Math.max(1,o.dur-1):o.dur-1;if(o.dur<=0){delete P.st.overload;log('과부하 해제')}else log(`과부하 ${o.dur}턴 남음`);break}
+    case 'sand':{const n=S.hand.length;S.discard.push(...S.hand);S.hand=[];S.sel=[];log(`손패 ${n}개를 버리고 ${draw(n)}개를 새로 뽑았다`);break}
+    case 'amp':{S.ampUsed=1;S.ap+=2;const n=loseHP(P,6,false);log(`이번 전투 동안 AP +2, HP -${n}`,'bad');break}
+  }
+  kitCheck();fixTarget();checkEnd();
+}
 // 적
 const A=(o)=>o;
 const ED={
@@ -610,7 +667,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(RNG()*(i+1));
 const zeroPend=()=>({fixed:0,dmg:0,blockStart:0,draw:0,first:0,blockHeal:0});
 function log(t,c){S.log.push({t,c})}
 
-function newBattle(encIdx,ap,rare,mul,arts,artUp,run,encList){
+function newBattle(encIdx,ap,rare,mul,arts,artUp,run,encList,items){
   mul=mul||[1,1];arts=new Set(arts||[]);
   uid=0;
   S={art:arts,artUp:!!artUp,accum:{R:0,B:0,G:0},colors:new Set(),prism:false,ap:ap+(arts.has('mana')?(artUp?2:1):0),baseAp:ap,atkMul:mul[0],hpMul:mul[1],enc:encIdx,isRun:!!run,encName:encList?encList.name:ENC[encIdx].name,turn:0,phase:'player',actions:0,sel:[],target:0,log:[],over:null,
@@ -618,6 +675,7 @@ function newBattle(encIdx,ap,rare,mul,arts,artUp,run,encList){
      lastDefensive:false,lastBlockGained:0,stats:{taken:0,t:{1:0,2:0,3:0}}};
   const mhp=run?run.max:60+(arts.has('giant')?(artUp?30:20):0);
   P={name:'플레이어',hp:run?Math.min(run.hp,mhp):mhp,max:mhp,block:0,spd:10,st:{},pend:zeroPend(),now:zeroPend()};
+  S.items=run?run.items:(items||[]).slice();S.itemUsed=0;S.ampUsed=0;
   S.handMax=arts.has('hglass')&&artUp?9:8;S.echo=arts.has('echo')?(artUp?2:1):0;S.kitUsed=0;
   if(run){S.deck=run.deck.filter(x=>!(RARE.has(x.c)&&x.dur<=0));uid=Math.max(0,...run.deck.map(x=>x.id))}
   else{
@@ -702,7 +760,7 @@ function startPlayerTurn(){
   log(`드로우 ${n}개`);
   S.actions=1;
   if(S.turn%3===0&&P.spd*2>=maxEnemySpd()*3){S.actions=2;log('속도 우위: 이번 턴 추가 행동','h')}
-  S.combos=0;S.blockGained=0;S.usedBlue=false;S.sel=[];
+  S.combos=0;S.blockGained=0;S.usedBlue=false;S.sel=[];S.itemUsed=0;
   fixTarget();
 }
 
@@ -1032,6 +1090,7 @@ function render(){
     <div class="bar me"><i style="width:${P.hp/P.max*100}%"></i></div>
     <div class="hpline"><span class="num">HP ${P.hp} / ${P.max}</span><span class="num">덱 ${S.deck.length} · 버림 ${S.discard.length} · 제외 ${S.ex.length}</span></div>
     <div class="chips">${chips(P)}${pend.map(p=>`<span class="chip">${p}</span>`).join('')}</div>
+    <div class="items"><span class="label" style="margin:0">아이템 ${S.items.length} / ${ITEM_MAX}${S.itemUsed?' · 이번 턴 사용함':''}</span>${S.items.map((id,i)=>{const it=ITM(id),b=itemBlock(id);return `<button class="btn item" data-item="${i}" ${b?'disabled':''} title="${it.d}${b?' / '+b:''}">${it.n}</button>`}).join('')||'<span class="hint">없음</span>'}</div>
     <div class="builder">
       <div class="slots">${slots}</div>
       <div class="preview">${prev}</div>
@@ -1081,6 +1140,7 @@ function render(){
         <tr><td>남은 HP</td><td class="num">${P.hp} / ${P.max}</td></tr>
         <tr><td>받은 피해</td><td class="num">${S.stats.taken}</td></tr>
         <tr><td>단일 / 이중 / 삼중</td><td class="num">${S.stats.t[1]} / ${S.stats.t[2]} / ${S.stats.t[3]}</td></tr>
+        <tr><td>사용한 아이템</td><td class="num">${S.stats.items||0}</td></tr>
       </table>
             <div class="actions"><button class="btn primary" id="again">다시 하기</button><button class="btn" id="close">닫기</button></div></div>`;
   }else ov.hidden=true;
@@ -1100,7 +1160,7 @@ const NODE={battle:{n:'전투',ic:'⚔'},elite:{n:'정예',ic:'☠'},rest:{n:'�
 const pick=a=>a[Math.floor(RNG()*a.length)];
 function newGem(c,lvl,ins){return{id:++R.uid,c,dur:RARE.has(c)?3:0,max:3,lvl:lvl||0,ins:ins||null}}
 function startRun(){
-  R={uid:1000,hp:60,max:60,ap:3,gold:0,deck:[],arts:new Set(),artUp:false,map:null,pos:null,cur:null,usedElite:[],usedEv:[],removed:0,prep:0,ovImm:0,stats:{battles:0,taken:0}};
+  R={uid:1000,hp:60,max:60,ap:3,gold:0,deck:[],arts:new Set(),artUp:false,map:null,pos:null,cur:null,usedElite:[],usedEv:[],removed:0,prep:0,ovImm:0,items:[],stats:{battles:0,taken:0}};
   for(let i=0;i<7;i++)R.deck.push(newGem('R'));for(let i=0;i<7;i++)R.deck.push(newGem('B'));for(let i=0;i<6;i++)R.deck.push(newGem('G'));
   R.map=genMap();
   document.body.classList.add('inrun');showMap();
@@ -1116,6 +1176,14 @@ function gainArt(tier){
   if(a.id==='giant'){const n=R.artUp?30:20;R.max+=n;R.hp+=n}
   return a;
 }
+function randItem(g){return pick(ITEMS.filter(x=>x.g===g)).id}
+function gainItem(id,done){
+  if(R.items.length<ITEM_MAX){R.items.push(id);return done()}
+  const it=ITM(id);
+  const cards=R.items.map((x,i)=>`<button class="choice" data-cb="${cb(()=>{R.items[i]=id;done()})}"><span class="cl"><b>${ITM(x).n} 버리기</b><span>${ITM(x).d}</span></span></button>`).join('');
+  showScr('아이템 칸이 가득 찼습니다',`${runStat()}<div class="got"><div>새 아이템 <b>${it.n}</b> : ${it.d}</div></div><div class="label">버릴 아이템을 고르세요</div><div class="choices">${cards}<button class="choice" data-cb="${cb(done)}"><span class="cl"><b>새 아이템 버리기</b><span>${it.n}을(를) 받지 않음</span></span></button></div>`);
+}
+function useMapPotion(back){const i=R.items.indexOf('potion');if(i<0||R.hp>=R.max)return back();R.items.splice(i,1);R.hp=Math.min(R.max,R.hp+12);back()}
 function enterNode(n){
   R.cur=n;n.seen=1;R.pos=n;
   if(n.t==='rest')return showRest();
@@ -1128,7 +1196,7 @@ function enterNode(n){
   hideScr();render();
 }
 function runBattleEnd(){
-  R.hp=P.hp;R.stats.battles++;R.stats.taken+=S.stats.taken;
+  R.hp=P.hp;R.stats.battles++;R.stats.taken+=S.stats.taken;R.stats.items=(R.stats.items||0)+(S.stats.items||0);
   if(S.over==='lose')return showRunEnd(false);
   showReward(R.cur.t);
 }
@@ -1142,7 +1210,7 @@ function showScr(title,body){
 }
 function hideScr(){$('#scr').hidden=true}
 function cb(fn){const k='c'+Math.random().toString(36).slice(2,9);SCRCB[k]=fn;return k}
-function runStat(){return `<div class="rstat"><span>구간 <b class="num">${R.pos?R.pos.s+1:0} / ${SEC}</b></span><span>HP <b class="num">${R.hp} / ${R.max}</b></span><span>골드 <b class="num">${R.gold}</b></span><span>AP <b class="num">${R.ap}</b></span><span>덱 <b class="num">${R.deck.length}</b></span><span>아티팩트 <b class="num">${R.arts.size}</b></span></div>`}
+function runStat(){return `<div class="rstat"><span>구간 <b class="num">${R.pos?R.pos.s+1:0} / ${SEC}</b></span><span>HP <b class="num">${R.hp} / ${R.max}</b></span><span>골드 <b class="num">${R.gold}</b></span><span>AP <b class="num">${R.ap}</b></span><span>덱 <b class="num">${R.deck.length}</b></span><span>아티팩트 <b class="num">${R.arts.size}</b></span><span>아이템 <b class="num">${R.items.length} / ${ITEM_MAX}</b></span></div>`}
 function gemCard(g){
   const lines=[COL[g.c].n+(RARE.has(g.c)?' (희소)':'')];
   if(g.lvl)lines.push(`연마 ${g.lvl}단계`);
@@ -1215,7 +1283,7 @@ function showMap(sel){
   showScr('1스테이지 지도',`${runStat()}${panel}
     <div class="mlegend"><span>⚔ 전투</span><span>☠ 정예</span><span>? 이벤트</span><span>⚖ 상점</span><span>⛺ 휴식</span><span>♛ 보스</span><span class="lg safe">안전</span><span class="lg mid">보통</span><span class="lg hard">위험</span></div>
     <div class="map" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none">${lines}</svg>${nodes}</div>
-    <div class="actions"><button class="btn" data-cb="${cb(showDeck)}">덱 보기</button><button class="btn" data-cb="${cb(quitRun)}">런 포기</button></div>`);
+    <div class="actions"><button class="btn" data-cb="${cb(showDeck)}">덱 보기</button>${R.items.includes('potion')?`<button class="btn" ${R.hp>=R.max?'disabled':''} data-cb="${cb(()=>useMapPotion(()=>showMap(sel)))}">회복 물약 사용</button>`:''}<button class="btn" data-cb="${cb(quitRun)}">런 포기</button></div>`);
 }
 function showReward(t){
   if(t==='boss')return showBossReward();
@@ -1226,7 +1294,10 @@ function showReward(t){
   if(art)got.push(`아티팩트 <b>${artN(art)}</b> : ${art.d}`);
   const gems=[genRewardGem(t),genRewardGem(t),genRewardGem(t)];
   const removeOffer=RNG()<(t==='elite'?.7:.15);
-  const after=()=>removeOffer?showGemPick('remove',true,advance):advance();
+  const itemId=t==='elite'?randItem(RNG()<.5?'희귀':'일반'):RNG()<.25?randItem('일반'):null;
+  if(itemId)got.push(`아이템 <b>${ITM(itemId).n}</b> : ${ITM(itemId).d}`);
+  const after0=()=>removeOffer?showGemPick('remove',true,advance):advance();
+  const after=()=>itemId?gainItem(itemId,after0):after0();
   let cards=gems.map(g=>`<button class="choice" data-cb="${cb(()=>{R.deck.push(g);after()})}">${gemCard(g)}</button>`).join('');
   if(t==='elite')cards+=`<button class="choice" data-cb="${cb(()=>{R.ap++;after()})}"><span class="big">AP +1</span><span class="cl"><b>마력 적응력 상승</b><span>보석 대신 AP를 1 올립니다</span></span></button>`;
   showScr(t==='elite'?'정예 처치':'승리',`${runStat()}<div class="got">${got.map(x=>`<div>${x}</div>`).join('')}</div>
@@ -1277,10 +1348,11 @@ function showDeck(){
   const cnt={};list.forEach(g=>cnt[g.c]=(cnt[g.c]||0)+1);
   const arts=[...R.arts].map(id=>ART.find(a=>a.id===id)).map(a=>`<div><b>${artN(a)}</b> <span class="hint">${a.d}</span></div>`).join('')||'<div class="hint">없음</div>';
   const ov=$('#deckov');ov.hidden=false;ov.scrollTop=0;
-  ov.innerHTML=`<div class="rbox"><div class="rhead"><h2>덱과 아티팩트</h2><button class="btn primary" id="deckclose">닫기</button></div>${runStat()}
+  ov.innerHTML=`<div class="rbox"><div class="rhead"><h2>덱, 아티팩트, 아이템</h2><button class="btn primary" id="deckclose">닫기</button></div>${runStat()}
     <div class="hint">${Object.entries(cnt).map(([c,n])=>`${COL[c].n} ${n}`).join(' · ')}</div>
     <div class="choices">${list.map(g=>`<div class="choice sm">${gemCard(g)}</div>`).join('')}</div>
-    <div class="label" style="margin-top:12px">아티팩트</div><div class="got">${arts}</div></div>`;
+    <div class="label" style="margin-top:12px">아티팩트</div><div class="got">${arts}</div>
+    <div class="label" style="margin-top:12px">아이템</div><div class="got">${R.items.map(id=>`<div><b>${ITM(id).n}</b> <span class="hint">${ITM(id).d}</span></div>`).join('')||'<div class="hint">없음</div>'}</div></div>`;
 }
 function showRunEnd(win){
   const done=R.pos?R.pos.s+(win?1:0):0;
@@ -1297,7 +1369,7 @@ function sellPrice(g){return (RARE.has(g.c)?30:10)+g.lvl*10+(g.ins?20:0)}
 const POLISH=[40,60,90];
 function showShop(n,msg){
   if(!n.stock){n.stock={gems:[0,1,2].map(()=>{const g=genRewardGem('battle');return{g,price:gemPrice(g),sold:0}}),
-    arts:['일반','희귀'].map(t=>{const c=ART.filter(a=>a.g===t&&!R.arts.has(a.id));return c.length?{a:pick(c),price:t==='일반'?80:130,sold:0}:null}).filter(Boolean),heal:2}}
+    items:['일반','일반','희귀'].map(g=>{const it=pick(ITEMS.filter(x=>x.g===g));return{id:it.id,price:it.p,sold:0}}),arts:['일반','희귀'].map(t=>{const c=ART.filter(a=>a.g===t&&!R.arts.has(a.id));return c.length?{a:pick(c),price:t==='일반'?80:130,sold:0}:null}).filter(Boolean),heal:2}}
   const st=n.stock,back=()=>showShop(n);
   const buy=(price,f)=>()=>{if(R.gold<price)return showShop(n,'골드가 부족합니다.');R.gold-=price;f();showShop(n,'구매했습니다.')};
   const rc=50+25*R.removed;
@@ -1307,6 +1379,7 @@ function showShop(n,msg){
   showScr('상점',`${runStat()}${msg?`<div class="got"><div>${msg}</div></div>`:''}
     <div class="label">보석</div><div class="choices">${gems||'<div class="hint">다 팔렸습니다.</div>'}</div>
     <div class="label">아티팩트</div><div class="choices">${arts||'<div class="hint">다 팔렸습니다.</div>'}</div>
+    <div class="label">아이템 (보유 ${R.items.length} / ${ITEM_MAX})</div><div class="choices">${st.items.map(x=>x.sold?'':`<button class="choice" ${R.gold<x.price?'disabled':''} data-cb="${cb(()=>{if(R.gold<x.price)return showShop(n,'골드가 부족합니다.');R.gold-=x.price;x.sold=1;gainItem(x.id,()=>showShop(n,'구매했습니다.'))})}"><span class="cl"><b>${ITM(x.id).n} (${ITM(x.id).g})</b><span>${ITM(x.id).d}</span></span><span class="price">${x.price}G</span></button>`).join('')||'<div class="hint">다 팔렸습니다.</div>'}</div>
     <div class="label">서비스</div><div class="choices">
       <button class="choice" data-cb="${cb(()=>pickGem('연마할 보석 (비용은 단계마다 다름)',g=>g.lvl<3,g=>{const c=POLISH[g.lvl];if(R.gold<c)return showShop(n,'골드가 부족합니다.');R.gold-=c;g.lvl++;if(RARE.has(g.c)){g.max++;g.dur=g.max}showShop(n,'연마했습니다.')},back))}"><span class="cl"><b>보석 연마</b><span>1단계 40 / 2단계 60 / 3단계 90골드</span></span></button>
       ${item('보석 제거','덱에서 보석 하나 제거',rc,()=>{},false).replace(/data-cb="[^"]+"/,`data-cb="${cb(()=>{if(R.gold<rc)return showShop(n,'골드가 부족합니다.');pickGem('제거할 보석',g=>true,g=>{R.gold-=rc;R.removed++;R.deck.splice(R.deck.indexOf(g),1);showShop(n,'보석을 제거했습니다.')},back)})}"`)}
@@ -1336,6 +1409,7 @@ function showEvent2(n){
     +opt('보석을 내려놓는다','보석 하나를 덱에서 제거 (무료)',()=>pickGem('내려놓을 보석',g=>true,g=>{R.deck.splice(R.deck.indexOf(g),1);res('보석을 제단에 두고 떠났다.')},back));
   if(n.ev==='cart')ch=opt('광차를 뒤진다 (HP 6)','골드 20과 무작위 보석 1개',()=>{R.hp-=6;R.gold+=20;const g=genRewardGem('battle');R.deck.push(g);res(`손을 베였지만 골드 20과 ${COL[g.c].n} 보석을 찾았다.`)},R.hp<=6);
   if(n.ev==='camp')ch=opt('쉬어 간다','HP 12 회복',()=>{R.hp=Math.min(R.max,R.hp+12);res('광부가 내준 차를 마시며 잠시 쉬었다.')})
+    +opt('광부의 짐을 얻는다','무작위 일반 아이템 1개',()=>{const id=randItem('일반');gainItem(id,()=>res(`광부가 낡은 가방에서 ${ITM(id).n}을(를) 꺼내 건넸다.`))})
     +opt('광부에게 보석을 판다','보석 하나를 제거하고 골드 25',()=>pickGem('팔 보석',g=>true,g=>{R.deck.splice(R.deck.indexOf(g),1);R.gold+=25;res('광부가 보석을 이리저리 살피더니 골드 25를 건넸다.')},back));
   showScr(E.n,`${runStat()}<p>${E.text}</p><div class="hint">위험도 ${E.risk} · 보상 성향 ${E.rw}</div><div class="choices" style="margin-top:10px">${ch}${leave}</div>`);
 }
@@ -1363,6 +1437,7 @@ document.addEventListener('click',ev=>{
     if(i>=0)S.sel.splice(i,1);else if(S.sel.length<maxSlots())S.sel.push(g);render();return}
   if(t.dataset.s!==undefined){S.sel.splice(+t.dataset.s,1);render();return}
   if(t.dataset.t!==undefined){S.target=+t.dataset.t;render();return}
+  if(t.dataset.item!==undefined){useItem(+t.dataset.item);render();return}
   if(t.id==='play'){play();render();return}
   if(t.id==='clear'){S.sel=[];render();return}
   if(t.id==='end'){endTurn();render();return}
@@ -1380,10 +1455,12 @@ function buildArtList(){
   }
   $('#artlist').innerHTML=h;
 }
-function startFromUI(){newBattle(+$('#enc').value,+$('#ap').value,$('#rare').checked,$('#diff').value.split(',').map(Number),pickedArts(),$('#artup').checked);render()}
+function randItems(n){return shuffle(ITEMS.map(x=>x.id)).slice(0,n)}
+function startFromUI(){newBattle(+$('#enc').value,+$('#ap').value,$('#rare').checked,$('#diff').value.split(',').map(Number),pickedArts(),$('#artup').checked,null,null,$('#items').checked?randItems(3):[]);render()}
 $('#enc').innerHTML=ENC.map((e,i)=>`<option value="${i}">${e.name}</option>`).join('');
 $('#ap').innerHTML=[3,4,5,6,8,10,12,16].map(a=>`<option value="${a}" ${a===4?'selected':''}>AP ${a}${a===4?' (1스테이지 기준)':''}</option>`).join('');
 buildArtList();buildArtRules();buildInsRules();
+(function(){let h='<table><tr><th>아이템</th><th>등급</th><th>효과</th><th>가격</th></tr>';for(const x of ITEMS)h+=`<tr><td>${x.n}</td><td>${x.g}</td><td>${x.d}</td><td>${x.p}G</td></tr>`;$('#itemrules').innerHTML=h+'</table>'})();
 if(window.matchMedia('(max-width:959px)').matches)$('#refbox').open=false;
 startFromUI();
 document.getElementById('notice').style.display='none';
